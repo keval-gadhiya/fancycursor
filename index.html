@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <!-- APP NAME: change "Fancy Cursor" here (title + share tags) and in CONFIG at the bottom of this file. -->
 <title>Fancy Cursor</title>
-<meta name="claude:search" content="A playful download site for Fancy Cursor, a free desktop app where Mini, a little black cat, walks and plays beside your mouse pointer on Mac and Windows. On the page Mini is live: she follows your mouse or finger, reacts to clicks, scrolling and shaking, plays with toys and can be dressed up. Calm light page with download buttons, install steps and privacy notes.">
+<meta name="claude:search" content="A playful download site for Fancy Cursor, a $2 desktop app where Mini, a little black cat, walks and plays beside your mouse pointer on Mac and Windows. On the page Mini is live: she follows your mouse or finger, reacts to clicks, scrolling and shaking, plays with toys and can be dressed up. Calm light page with download buttons, install steps and privacy notes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
+<meta name="description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
 <meta property="og:title" content="Fancy Cursor – a little cat that walks with your mouse">
-<meta property="og:description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
+<meta property="og:description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
 <meta property="og:type" content="website">
 <!-- SHARE PICTURE: when the site has a real address, make this a full URL, e.g. https://example.com/media/share.png -->
 <meta property="og:image" content="https://fancycursor.vercel.app/media/share.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fancy Cursor – a little cat that walks with your mouse">
-<meta name="twitter:description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
+<meta name="twitter:description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
 <meta name="twitter:image" content="https://fancycursor.vercel.app/media/share.png">
 <meta name="theme-color" content="#fcfcfc">
 <link rel="icon" href="media/favicon.png">
@@ -74,6 +74,15 @@ nav .btn{margin-left:4px}
 .btn .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--eye);color:#111}
 .free i{width:20px;height:20px;border-radius:50%;background:var(--eye);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
 .dl{display:flex;flex-wrap:wrap;gap:12px}
+.price{display:grid;gap:16px;padding:22px;border-radius:24px;background:#fff;box-shadow:0 1px 0 #eadfca,0 18px 40px -24px rgba(0,0,0,.25);max-width:440px}
+.pr-top{display:flex;align-items:center;gap:14px}
+.pr-top b{font:700 56px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.pr-top span{font-size:14px;line-height:1.3;color:var(--soft)}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.price li{display:flex;gap:10px;align-items:center;font-size:15px}
+.price li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--eye);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.pr-code{font-size:14px;color:var(--soft)}
+body.paid .hero .more,body.paid .hero .lead{display:none}body.paid .hero h1{font-size:clamp(34px,4.4vw,56px)}body.paid .hero .txt{gap:18px}
 .meta{font-size:14px;color:var(--soft)}
 .phone-note{display:none;gap:10px;padding:16px;border-radius:18px;background:var(--sky);font-size:15px}
 .phone-note .btn{justify-self:start}
@@ -212,33 +221,54 @@ footer .credit{margin-left:auto}
 section,header.band{position:relative}
 @media(prefers-reduced-motion:reduce){.yarn{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.xbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;min-width:40px;justify-content:center;border-radius:999px;color:var(--ink);text-decoration:none}
+.xbtn svg{width:20px;height:20px}
+nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
+nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
+@media(max-width:760px){nav .xbtn{margin-left:auto}}
+@media(max-width:480px){nav .xbtn{display:none}nav .xbtn+#catoff{margin-left:auto}}
+.pv svg{width:36px;height:36px}
+.pr-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pr-code label{font-size:14px;color:var(--soft)}
+.pr-code input{flex:1;min-width:140px;max-width:220px;min-height:40px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #d8d8d4;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink);text-transform:uppercase}
+.pr-code input::placeholder{text-transform:none;color:#9a9a9a}
+.pr-code input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></symbol>
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.4-1v7.1H3V5.5zm0 13l7.4 1v-7H3v6zm8.3 1.1L21 21v-8.4h-9.7v7zm0-15.2v7.2H21V3l-9.7 1.4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none"><path d="M14.5 7H9.5C6.21252 7 4.56878 7 3.46243 7.90796C3.25989 8.07418 3.07418 8.25989 2.90796 8.46243C2 9.56878 2 11.2125 2 14.5C2 17.7875 2 19.4312 2.90796 20.5376C3.07418 20.7401 3.25989 20.9258 3.46243 21.092C4.56878 22 6.21252 22 9.5 22H14.5C17.7875 22 19.4312 22 20.5376 21.092C20.7401 20.9258 20.9258 20.7401 21.092 20.5376C22 19.4312 22 17.7875 22 14.5C22 11.2125 22 9.56878 21.092 8.46243C20.9258 8.25989 20.7401 8.07418 20.5376 7.90796C19.4312 7 17.7875 7 14.5 7Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M12 7V5C12 4.44772 12.4477 4 13 4C13.5523 4 14 3.55228 14 3V2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 12L8 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11.5 12L12.5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 17L17 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none"><path d="M7 9.5C7 10.8807 5.88071 12 4.5 12C3.11929 12 2 10.8807 2 9.5C2 8.11929 3.11929 7 4.5 7C5.88071 7 7 8.11929 7 9.5ZM7 9.5V2C7.33333 2.5 7.6 4.6 10 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="19.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 19.5L13 11C13 10.09 13 9.63502 13.2466 9.35248C13.4932 9.06993 13.9938 9.00163 14.9949 8.86504C18.0085 8.45385 20.2013 7.19797 21.3696 6.42937C21.6498 6.24509 21.7898 6.15295 21.8949 6.20961C22 6.26627 22 6.43179 22 6.76283V17.9259" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 13C17.8 13 21 10.6667 22 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-safe" viewBox="0 0 24 24" fill="none"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9 11.5C9 11.5 10.4079 11.7519 11 13.5C11 13.5 12.5 10.5 15 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-apple" viewBox="0 0 24 24" fill="none"><path d="M12 5.75C12 3.75 13.5 1.75 15.5 1.75C15.5 3.75 14 5.75 12 5.75Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.5 8.09001C11.9851 8.09001 11.5867 7.92646 11.1414 7.74368C10.5776 7.51225 9.93875 7.25 8.89334 7.25C7.02235 7.25 4 8.74945 4 12.7495C4 17.4016 7.10471 22.25 9.10471 22.25C9.77426 22.25 10.3775 21.9871 10.954 21.7359C11.4815 21.5059 11.9868 21.2857 12.5 21.2857C13.0132 21.2857 13.5185 21.5059 14.046 21.7359C14.6225 21.9871 15.2257 22.25 15.8953 22.25C17.2879 22.25 18.9573 19.8992 20 16.9008C18.3793 16.2202 17.338 14.618 17.338 12.75C17.338 11.121 18.2036 10.0398 19.5 9.25C18.5 7.75 17.0134 7.25 15.9447 7.25C14.8993 7.25 14.2604 7.51225 13.6966 7.74368C13.2514 7.92646 13.0149 8.09001 12.5 8.09001Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="none"><path d="M13 3H11C7.22876 3 5.34315 3 4.17157 4.17157C3 5.34315 3 7.22876 3 11V13C3 16.7712 3 18.6569 4.17157 19.8284C5.34315 21 7.22876 21 11 21H13C16.7712 21 18.6569 21 19.8284 19.8284C21 18.6569 21 16.7712 21 13V11C21 7.22876 21 5.34315 19.8284 4.17157C18.6569 3 16.7712 3 13 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 3V21M3 12H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
   <symbol id="i-yarn" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#d9466f" stroke="#fff" stroke-width="2.5"/><path d="M6 11c6 1 12 5 16 12M9 6c4 4 7 10 7 18M20 5c-3 5-4 12-2 19M4 17c7-2 14-1 21 3" fill="none" stroke="#a62a50" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
 </svg>
 
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
     <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress">Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
+    <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
-    <a class="btn sm" href="#download" id="navdl">Download free</a>
+    <a class="btn sm" href="#download" id="navdl">Get it · $2</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="txt">
-      <span class="free"><i>✓</i>Free for everyone</span>
+      <span class="free"><i>✓</i>$2 once · Mac and Windows</span>
       <h1>A little black cat that walks with your mouse.</h1>
       <p class="lead">Meet Mini. She lives on your screen. She follows your pointer, chases a ball, naps when you stop and nods along to your music. On Mac and Windows.</p>
       <p class="more">Mini is the first <span class="nm">Fancy Cursor</span> character. More are coming.</p>
+      <div class="price" id="price" hidden>
+        <div class="pr-top"><b id="pr-amt"></b><span>once<br>yours to keep</span></div>
+        <ul><li>Mac and Windows, one price</li><li>Every move, look and colour</li><li>Free updates</li></ul>
+        <div class="dl" id="buy"></div>
+        <div class="pr-code"><label for="code">Have a code?</label><input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Type it here"></div>
+      </div>
       <div class="dl" id="download"></div>
       <p class="meta" id="dlmeta"></p>
       <div class="phone-note">
@@ -371,17 +401,17 @@ section,header.band{position:relative}
     </div>
     <div class="pv">
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="32" height="20" rx="4"/><path d="M10 18h2m4 0h2m4 0h2m4 0h2M13 24h14"/></svg>
+        <svg style="color:#e8a730"><use href="#i-keys"/></svg>
         <h3>Keys</h3>
         <p>When you type, she taps along. She notices that a key was pressed, never which key.</p>
       </div>
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 28V10l16-4v18"/><circle cx="11" cy="28" r="4"/><circle cx="27" cy="24" r="4"/></svg>
+        <svg style="color:#e8a730"><use href="#i-music"/></svg>
         <h3>Music</h3>
         <p>She only checks whether sound is playing, so she can nod along. She never listens to it.</p>
       </div>
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z"/><path d="M14 20l4 4 8-8"/></svg>
+        <svg style="color:#e8a730"><use href="#i-safe"/></svg>
         <h3>Nothing leaves</h3>
         <p>Nothing is stored and nothing is sent. No account, no tracking.</p>
       </div>
@@ -393,7 +423,7 @@ section,header.band{position:relative}
   <div class="wrap">
     <div class="t">
       <h2>Give your pointer a friend.</h2>
-      <p class="lead">Free for everyone. Mac and Windows. Mini is the first character, and more are on the way.</p>
+      <p class="lead" data-paid="One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.">One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.</p>
       <div class="dl" id="download2"></div>
     </div>
     <img src="media/icon.png" alt="Fancy Cursor app icon: Mini peeking over the edge">
@@ -403,8 +433,9 @@ section,header.band{position:relative}
 <footer>
   <div class="wrap">
     <span>© 2027 <span id="maker">Keval Gadhiya</span></span>
-    <span><span class="nm">Fancy Cursor</span> is free for everyone.</span>
+    <span data-paid="Fancy Cursor: pay once, yours to keep."><span class="nm">Fancy Cursor</span>: pay once, yours to keep.</span>
     <!-- CREDIT: placeholder, Keval decides the wording or removes it -->
+    <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg>@KevalGadhiya13</a>
     <span class="credit" id="credit">Inspired by catcursor.space</span>
   </div>
 </footer>
@@ -421,8 +452,12 @@ const CONFIG = {
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
   hunt: false,   // true shows the 12 hidden yarn balls and the score badge
-  mac: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-1.0.0.dmg', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
-  win: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-Setup-1.0.0.exe', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
+  // PAID: on = show the price card instead of the downloads. checkout = the shop link (empty = "coming soon").
+  // checkout = the Stripe Payment Link (with promotion codes allowed). A code typed on the page is passed on as ?prefilled_promo_code=,
+  // and Stripe decides if it is right: no code is ever written in this page.
+  paid: { on: true, price: '$2', checkout: '' },
+  mac: { url: '', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
+  win: { url: '', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
 };
 /* ============================= */
 
@@ -444,6 +479,25 @@ const label = { mac: 'Mac', win: 'Windows' }, icon = { mac: 'i-apple', win: 'i-w
 const metaTxt = k => { const c = CONFIG[k]; return `Version ${c.version} · ${c.size} · ${c.min}`; };
 const btn = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${CONFIG[k].url || '#'}" data-os="${k}"><svg><use href="#${icon[k]}"/></svg>Download for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
 ['#download', '#download2'].forEach(s => $(s).innerHTML = order.map(btn).join(''));
+if (CONFIG.paid.on) {   // paid: one price card; buying gives both downloads
+  const P = CONFIG.paid, go = P.checkout || '#';
+  document.body.classList.add('paid');
+  $('#price').hidden = false; if (!P.checkout) document.querySelector('.pr-code').hidden = true; $('#download').remove(); $('#pr-amt').textContent = P.price;
+  const buy = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${go}" data-buy="${k}"><svg><use href="#${icon[k]}"/></svg>Get it for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
+  $('#buy').innerHTML = order.map(buy).join('');
+  $('#download2').innerHTML = order.map(buy).join('');
+  document.querySelector('.free').innerHTML = `<i>✓</i>${P.price} once · Mac and Windows`;
+  $('#navdl').textContent = `Get it · ${P.price}`;
+  document.querySelectorAll('[data-paid]').forEach(e => e.textContent = e.dataset.paid);
+  // a code typed here is handed to the shop's checkout, which decides if it is right; the page never knows any code
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-buy]'); if (!a) return;
+    if (!P.checkout) { e.preventDefault(); toast('The shop opens very soon.'); return; }
+    const c = ($('#code') && $('#code').value || '').replace(/[^a-z0-9]/gi, '');   // Stripe codes are letters and numbers only
+    const u = new URL(P.checkout); if (c) u.searchParams.set('prefilled_promo_code', c);
+    a.href = u.toString();
+  });
+}
 $('#dlmeta').textContent = `${label[order[0]]}: ${metaTxt(order[0])}`;
 document.querySelectorAll('[data-meta]').forEach(e => e.textContent = `${CONFIG[e.dataset.meta].file} · ${metaTxt(e.dataset.meta)}`);
 if (isWin) { $('#os-win').parentNode.prepend($('#os-win')); const w = document.querySelector('[data-part=win]'); w && w.parentNode.prepend(w); }
