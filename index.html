@@ -455,6 +455,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  code: false,      // true shows the "Have a code?" box; codes are typed on Stripe's payment page instead
   hero: 'big',      // 'big': the big sharp Mini on the first screen; 'stage': the small Mini in the blue box
   dress: false,     // true shows the Dress her up section and its menu link
   colours: false,   // true shows the Coat and Eyes rows in Dress her up
@@ -489,7 +490,7 @@ const btn = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${CONFIG[k].url 
 if (CONFIG.paid.on) {   // paid: one price card; buying gives both downloads
   const P = CONFIG.paid, go = P.checkout || '#';
   document.body.classList.add('paid');
-  $('#price').hidden = false; $('#download').remove(); $('#pr-amt').textContent = P.price;
+  $('#price').hidden = false; if (!CONFIG.code) document.querySelector('.pr-code').hidden = true; $('#download').remove(); $('#pr-amt').textContent = P.price;
   const buy = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${go}" data-buy="${k}"><svg><use href="#${icon[k]}"/></svg>Get it for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
   $('#buy').innerHTML = order.map(buy).join('');
   $('#download2').innerHTML = order.map(buy).join('');
