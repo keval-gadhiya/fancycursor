@@ -24,4 +24,4 @@ fetch('/api/order?session_id=' + encodeURIComponent(id)).then(r => r.json()).the
   for (const os of ['mac','win']) document.getElementById(os).href = `/api/download?os=${os}&session_id=${encodeURIComponent(id)}`;
   show('ok');
 }).catch(() => show('no'));
-</script></body></html>
+</script><footer style="position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:14px"><a href="/impressum" style="color:#555">Impressum</a></footer></body></html>
