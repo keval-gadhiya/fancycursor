@@ -20,7 +20,7 @@ const S = window.Mini = {
 };
 S.reduced = rm.matches;
 const isPhone = matchMedia('(pointer: coarse)').matches;
-if (isPhone) S.size = 72;
+if (isPhone) S.size = 72; else if (innerWidth >= 1100) S.size = 176;   // big on a big screen
 try { const v = JSON.parse(localStorage.getItem('fc-mini') || '{}'); Object.assign(S.looks, v.looks || {}); if (v.colour) S.colour = v.colour; if (v.eye) S.eye = v.eye; if (v.autoEye) S.autoEye = v.autoEye; if (v.size) S.size = v.size; if (v.sound) S.sound = false; if (v.on === false) S.on = false; } catch (_) {}
 S.save = () => { try { localStorage.setItem('fc-mini', JSON.stringify({ looks: S.looks, colour: S.colour, eye: S.eye, autoEye: S.autoEye, size: S.size, on: S.on })); } catch (_) {} };
 
