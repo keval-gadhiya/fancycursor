@@ -565,9 +565,8 @@ const groups = [
     ['dress', 'All together', 'Here with stripes, white paws, scarf and Santa hat.']
   ], looks: [['stripes','Stripes'],['paws','White paws'],['scarf','Scarf'],['cap','Cap'],['glasses','Glasses'],['santa','Santa hat'],['all','All + snow']] }
 ];
-const media = (id, kind, alt) => kind === 'img'
-  ? `<img src="media/${id}.webp" alt="${alt}" loading="lazy" width="393" height="408">`
-  : `<video data-src="media/${id}.mp4" poster="media/${id}.jpg" muted loop playsinline preload="none" aria-label="${alt}" width="600" height="620"></video>`;
+// every card plays a see-through animated picture of Mini, drawn by the app's own engine (no white box, the whole cat in view)
+const media = (id, kind, alt) => `<img src="media/${id}.webp" alt="${alt}" loading="lazy" width="640" height="400">`;
 $('#groups').innerHTML = groups.map(g => `
   <div class="group">
     <h3>${g.t}${g.off ? '<span class="off">Off by default</span>' : ''}</h3>
