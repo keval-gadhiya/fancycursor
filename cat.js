@@ -29,7 +29,7 @@ function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); 
 async function loadGroup(g, layers) {
   if (!groups[g]) {
     const j = await (await fetch(FR + 'frames-' + g + '.json')).json();
-    man = man || j; groups[g] = j.groups[g]; if (g === 'hd') hdW = j.w;
+    man = man || j; groups[g] = j.groups[g];
   }
   const G = groups[g];
   await Promise.all(layers.filter(l => G.layers[l]).map(async l => {
@@ -41,7 +41,22 @@ async function loadGroup(g, layers) {
   }));
 }
 const BASE = ['base', 'top', 'top_m'];
-let hdW = 0;   // big screens: idle, walk and sleep drawn from 3x sharper frames
+/* big and Retina screens: every move is drawn from 3x sharper frames, loaded one move at a time when she first does it */
+const FRHD = 'frames-hd/';
+let HD = null, hdWant = false;
+function hdReady(name) {
+  if (!HD || !HD.anims[name]) return false;
+  const gn = 'hd:' + name, A = HD.anims[name];
+  if (!groups[gn]) groups[gn] = { anims: {}, step: { [name]: A.step }, mirror: { [name]: A.mirror }, layers: A.layers };
+  const need = ['base', 'top', 'top_m', ...lookLayers()].filter(l => A.layers[l]);
+  let ok = true;
+  for (const l of need) {
+    const k = gn + '-' + l;
+    if (!atlases[k]) { atlases[k] = { tinted: {} }; atlases[k].p = loadImg(FRHD + A.layers[l].file).then(img => { atlases[k].img = img; dirty = true; }).catch(() => {}); }
+    if (!atlases[k].img) ok = false;
+  }
+  return ok;
+}
 const lookLayers = () => {
   const L = [];
   if (S.colour.toUpperCase() !== '#1C1C1E') L.push('fur', 'lines', 'eyes');
@@ -315,9 +330,7 @@ function frame() {
   const sig = key + mirror + cw + S.colour + S.eye + S.autoEye + JSON.stringify(S.looks);
   if (sig !== lastSig || dirty) {
     lastSig = sig; dirty = false;
-    const H = groups.hd, hk = H && name + (+key.slice(name.length) & ~1);
-    const plain = !S.looks.scarf && !S.looks.glasses && !S.looks.cap && !S.looks.santa && S.colour.toUpperCase() === '#1C1C1E' && !S.eye;
-    if (H && plain && k > 1.2 && H.anims[name] && H.layers.base.f[hk] && atlases['hd-base'] && atlases['hd-base'].img) { compose('hd', hk, mirror, k * man.w / hdW, hdW); S.hd = hk; }
+    if (hdWant && k > 1.2 && hdReady(name)) { compose('hd:' + name, key, mirror, k * man.w / HD.w, HD.w); S.hd = key; }
     else { compose(g, key, mirror, k); S.hd = ''; }
   }
   cv.style.transform = `translate3d(${(pos.x - man.atX * css).toFixed(1)}px,${(pos.y - man.atY * css).toFixed(1)}px,0)`;
@@ -337,13 +350,13 @@ S.boot = async () => {
   lastMove = now(); lastT = now();
   requestAnimationFrame(frame);
   ensureLooks();
+  if (S.size >= 120 || (devicePixelRatio || 1) >= 2) fetch(FRHD + 'frames-hd.json').then(r => r.json()).then(j => { HD = j; hdWant = true; dirty = true; }).catch(() => {});
   // the rest arrives quietly after the first paint
   setTimeout(async () => {
     await loadGroup('dirs', ['base']);
     await loadGroup('play', BASE); S.toysReady = true; S.onChange && S.onChange();
     await loadGroup('more', BASE);
-    if (S.size >= 120 || (devicePixelRatio || 1) >= 2) await loadGroup('hd', ['base', 'eyes', 'stripes', 'socks']);
-    dirty = true;
+
     ensureLooks();
   }, 600);
 };

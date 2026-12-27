@@ -299,12 +299,47 @@ body.paid .hero h1{font-size:clamp(44px,6vw,96px)}
 nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
 .brand img{flex:none}
 @media(max-width:600px){nav .xbtn{display:none}nav .xbtn+#catoff,#catoff{margin-left:auto!important}}
+
+/* ===== rest of the page in the warm dark look ===== */
+.price #dlmeta{font-size:12px;color:var(--soft);margin:0;border-top:1px dashed var(--line);padding-top:12px}
+.toy,.toy.alt{background:#1a110a;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.toy:hover,.toy.alt:hover{background:#26180e}
+.toy span,.toy small{color:var(--soft)}
+.colours,.moves{background:var(--bg)}
+.colours{border-top:1px dashed var(--line)}
+.lookbtn,.sz{background:#1a110a;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);text-transform:uppercase;font-size:12px;letter-spacing:.04em;font-weight:500}
+.lookbtn img,.looks img{background:var(--lit);border-radius:10px}
+.lookbtn[aria-pressed=true],.sz[aria-pressed=true]{background:rgba(255,237,215,.1);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sw{box-shadow:inset 0 0 0 1px rgba(255,237,215,.25)}
+.lbl{color:var(--soft);text-transform:uppercase;font-size:12px;letter-spacing:.06em;font-weight:500}
+.card{background:#1a110a;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px}
+.card .m{background:var(--lit)}
+.card .m video,.card .m img{mix-blend-mode:multiply}
+.looks figure{background:#1a110a;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.off{background:rgba(220,80,0,.15);color:#ff9a5c}
+.os{border:1px solid var(--line);border-radius:12px;background:#140c06}
+.os li::before{background:#382416;color:var(--ink)}
+.warn,.unsigned .warn{background:#1a110a;box-shadow:inset 0 0 0 1px var(--line)}
+kbd{background:#26180e;color:var(--ink);border-color:var(--line)}
+.unsigned{background:#140c06;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px}
+.privacy{background:var(--bg);color:var(--ink);border-top:1px dashed var(--line)}
+.privacy .lead,.pv p{color:var(--soft)}
+.pv div{background:#1a110a;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px}
+.pv svg{width:32px;height:32px}
+/* the end: one warm lit card Mini can sit on */
+.end .wrap{background:var(--lit);color:#100904;border-radius:12px}
+.end .wrap h2{color:#100904}
+.end .wrap .lead,.end .wrap p{color:#4a3a2a}
+.end .wrap .btn{background:#100904;color:var(--ink)}
+.end .wrap .btn.ghost{background:transparent;color:#100904;box-shadow:inset 0 0 0 1px #100904}
+footer{color:var(--soft)}
+footer a{color:var(--ink)}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-apple" viewBox="0 0 24 24" fill="none"><path d="M12 5.75C12 3.75 13.5 1.75 15.5 1.75C15.5 3.75 14 5.75 12 5.75Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.5 8.09001C11.9851 8.09001 11.5867 7.92646 11.1414 7.74368C10.5776 7.51225 9.93875 7.25 8.89334 7.25C7.02235 7.25 4 8.74945 4 12.7495C4 17.4016 7.10471 22.25 9.10471 22.25C9.77426 22.25 10.3775 21.9871 10.954 21.7359C11.4815 21.5059 11.9868 21.2857 12.5 21.2857C13.0132 21.2857 13.5185 21.5059 14.046 21.7359C14.6225 21.9871 15.2257 22.25 15.8953 22.25C17.2879 22.25 18.9573 19.8992 20 16.9008C18.3793 16.2202 17.338 14.618 17.338 12.75C17.338 11.121 18.2036 10.0398 19.5 9.25C18.5 7.75 17.0134 7.25 15.9447 7.25C14.8993 7.25 14.2604 7.51225 13.6966 7.74368C13.2514 7.92646 13.0149 8.09001 12.5 8.09001Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none"><path d="M14.5 7H9.5C6.21252 7 4.56878 7 3.46243 7.90796C3.25989 8.07418 3.07418 8.25989 2.90796 8.46243C2 9.56878 2 11.2125 2 14.5C2 17.7875 2 19.4312 2.90796 20.5376C3.07418 20.7401 3.25989 20.9258 3.46243 21.092C4.56878 22 6.21252 22 9.5 22H14.5C17.7875 22 19.4312 22 20.5376 21.092C20.7401 20.9258 20.9258 20.7401 21.092 20.5376C22 19.4312 22 17.7875 22 14.5C22 11.2125 22 9.56878 21.092 8.46243C20.9258 8.25989 20.7401 8.07418 20.5376 7.90796C19.4312 7 17.7875 7 14.5 7Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M12 7V5C12 4.44772 12.4477 4 13 4C13.5523 4 14 3.55228 14 3V2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 12L8 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11.5 12L12.5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 17L17 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none"><path d="M7 9.5C7 10.8807 5.88071 12 4.5 12C3.11929 12 2 10.8807 2 9.5C2 8.11929 3.11929 7 4.5 7C5.88071 7 7 8.11929 7 9.5ZM7 9.5V2C7.33333 2.5 7.6 4.6 10 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="19.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 19.5L13 11C13 10.09 13 9.63502 13.2466 9.35248C13.4932 9.06993 13.9938 9.00163 14.9949 8.86504C18.0085 8.45385 20.2013 7.19797 21.3696 6.42937C21.6498 6.24509 21.7898 6.15295 21.8949 6.20961C22 6.26627 22 6.43179 22 6.76283V17.9259" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 13C17.8 13 21 10.6667 22 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-safe" viewBox="0 0 24 24" fill="none"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9 11.5C9 11.5 10.4079 11.7519 11 13.5C11 13.5 12.5 10.5 15 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-apple" viewBox="0 0 24 24" fill="none"><path d="M12 5.75C12 3.75 13.5 1.75 15.5 1.75C15.5 3.75 14 5.75 12 5.75Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.5 8.09001C11.9851 8.09001 11.5867 7.92646 11.1414 7.74368C10.5776 7.51225 9.93875 7.25 8.89334 7.25C7.02235 7.25 4 8.74945 4 12.7495C4 17.4016 7.10471 22.25 9.10471 22.25C9.77426 22.25 10.3775 21.9871 10.954 21.7359C11.4815 21.5059 11.9868 21.2857 12.5 21.2857C13.0132 21.2857 13.5185 21.5059 14.046 21.7359C14.6225 21.9871 15.2257 22.25 15.8953 22.25C17.2879 22.25 18.9573 19.8992 20 16.9008C18.3793 16.2202 17.338 14.618 17.338 12.75C17.338 11.121 18.2036 10.0398 19.5 9.25C18.5 7.75 17.0134 7.25 15.9447 7.25C14.8993 7.25 14.2604 7.51225 13.6966 7.74368C13.2514 7.92646 13.0149 8.09001 12.5 8.09001Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24" fill="none"><path d="M13 3H11C7.22876 3 5.34315 3 4.17157 4.17157C3 5.34315 3 7.22876 3 11V13C3 16.7712 3 18.6569 4.17157 19.8284C5.34315 21 7.22876 21 11 21H13C16.7712 21 18.6569 21 19.8284 19.8284C21 18.6569 21 16.7712 21 13V11C21 7.22876 21 5.34315 19.8284 4.17157C18.6569 3 16.7712 3 13 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 3V21M3 12H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
   <symbol id="i-yarn" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#d9466f" stroke="#fff" stroke-width="2.5"/><path d="M6 11c6 1 12 5 16 12M9 6c4 4 7 10 7 18M20 5c-3 5-4 12-2 19M4 17c7-2 14-1 21 3" fill="none" stroke="#a62a50" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
@@ -466,17 +501,17 @@ nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
     </div>
     <div class="pv">
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="32" height="20" rx="4"/><path d="M10 18h2m4 0h2m4 0h2m4 0h2M13 24h14"/></svg>
+        <svg style="color:var(--ember)"><use href="#i-keys"/></svg>
         <h3>Keys</h3>
         <p>When you type, she taps along. She notices that a key was pressed, never which key.</p>
       </div>
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 28V10l16-4v18"/><circle cx="11" cy="28" r="4"/><circle cx="27" cy="24" r="4"/></svg>
+        <svg style="color:var(--ember)"><use href="#i-music"/></svg>
         <h3>Music</h3>
         <p>She only checks whether sound is playing, so she can nod along. She never listens to it.</p>
       </div>
       <div>
-        <svg viewBox="0 0 40 40" fill="none" stroke="#e8a730" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z"/><path d="M14 20l4 4 8-8"/></svg>
+        <svg style="color:var(--ember)"><use href="#i-safe"/></svg>
         <h3>Nothing leaves</h3>
         <p>Nothing is stored and nothing is sent. No account, no tracking.</p>
       </div>
@@ -634,6 +669,7 @@ $('#groups').innerHTML = groups.map(g => `
 
 
 /* yarn hunt: balls of yarn hide around the page; walk Mini over them */
+if (CONFIG.paid && CONFIG.paid.on) { const m = document.getElementById('dlmeta'), pr = document.getElementById('price'); if (m && pr) pr.appendChild(m); }
 if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(); } else {
   const spots = [['#top',.08,.85],['#top',.46,.1],['#play',.9,.12],['#play',.04,.9],['#dress',.92,.2],['#dress',.6,.95],['#moves',.97,.04],['#moves',.02,.5],['#install',.95,.1],['#install',.5,.98],['#privacy',.9,.12],['.end',.06,.2]];
   const balls = [];
