@@ -333,10 +333,10 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
       <h2 id="col-h">Dress her up</h2>
       <p class="lead">Every choice stays on her while you scroll. In the app it's all in her menu.</p>
     </div>
-    <div class="lbl">Coat</div>
-    <div class="row" id="swatches"></div>
-    <div class="lbl">Eyes</div>
-    <div class="row" id="eyes"></div>
+    <div class="lbl" data-col>Coat</div>
+    <div class="row" id="swatches" data-col></div>
+    <div class="lbl" data-col>Eyes</div>
+    <div class="row" id="eyes" data-col></div>
     <div class="lbl">Size</div>
     <div class="row" id="sizes"></div>
     <div class="lbl">Looks</div>
@@ -450,6 +450,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  colours: false,   // true shows the Coat and Eyes rows in Dress her up
   hunt: false,   // true shows the 12 hidden yarn balls and the score badge
   // PAID: on = show the price card instead of free downloads. checkout = the shop link (empty = "coming soon").
   // checkout = the Stripe Payment Link (with promotion codes allowed). A code typed on the page is passed on as ?prefilled_promo_code=,
@@ -519,6 +520,10 @@ const COATS = [['Black','#1C1C1E','Amber'],['Mini orange','#E8A15C','Green'],['G
 const EYES = [['Auto',''],['Amber','#EDA833'],['Green','#6FBF4A'],['Blue','#4FA3E0'],['Copper','#C8682C'],['Pink','#F08AB0'],['White','#F7F5F0'],['Black','#1A1A1A']];
 const SIZES = [['Small',64],['Medium',96],['Large',128]];
 const LOOKS = [['stripes','Stripes'],['socks','White paws'],['scarf','Scarf'],['cap','Cap'],['glasses','Glasses'],['santa','Santa hat']];
+if (!CONFIG.colours) {   // colours hidden for now: back to black with amber eyes
+  document.querySelectorAll('[data-col]').forEach(e => e.hidden = true);
+  if (M.colour.toUpperCase() !== '#1C1C1E' || M.eye || M.autoEye) { M.colour = '#1C1C1E'; M.eye = ''; M.autoEye = ''; M.refresh(); }
+}
 const press = (box, el) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
 $('#swatches').innerHTML = COATS.map((c, i) => `<button class="sw" type="button" data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${M.colour.toUpperCase() === c[1]}"></button>`).join('');
 $('#eyes').innerHTML = EYES.map((c, i) => `<button class="sw" type="button" data-i="${i}" style="background:${c[1] || 'conic-gradient(#EDA833 0 33%,#6FBF4A 0 66%,#4FA3E0 0)'}" aria-label="${c[0]} eyes" title="${c[0]}" aria-pressed="${(M.eye || '') === c[1]}"></button>`).join('');
