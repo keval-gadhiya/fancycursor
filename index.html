@@ -513,7 +513,7 @@ const groups = [
 ];
 const media = (id, kind, alt) => kind === 'img'
   ? `<img src="media/${id}.webp" alt="${alt}" loading="lazy" width="393" height="408">`
-  : `<video data-src="media/${id}.mp4" muted loop playsinline preload="none" aria-label="${alt}"></video>`;
+  : `<video data-src="media/${id}.mp4" poster="media/${id}.jpg" muted loop playsinline preload="none" aria-label="${alt}" width="600" height="620"></video>`;
 $('#groups').innerHTML = groups.map(g => `
   <div class="group">
     <h3>${g.t}${g.off ? '<span class="off">Off by default</span>' : ''}</h3>
