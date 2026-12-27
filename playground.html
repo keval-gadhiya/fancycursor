@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playground · Fancy Cursor</title>
+<meta name="description" content="Play with Mini, the little black cat from Fancy Cursor. Throw the yarn and pick her moves.">
+<link rel="icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fcfcfc;--ink:#111;--soft:#5d6066;--line:#e7e7e4}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+nav{display:flex;align-items:center;gap:12px;height:64px;padding:0 max(5vw,16px);flex:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:700 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.brand img{width:40px;height:40px;margin:-3px}
+.btn,.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{border:0;background:var(--ink);color:#fff}.btn:hover{background:#2a2a2a}
+.pill{border:1.5px solid var(--line);background:#fff;color:var(--ink)}.pill[aria-pressed="true"]{border-color:var(--ink)}
+.pill svg{width:18px;height:18px}
+.arena{position:relative;flex:1;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.arena canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.floor{position:absolute;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 15%,var(--line) 85%,transparent)}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;color:var(--soft);font-size:14px;pointer-events:none}
+.yarn{position:absolute;left:0;top:0;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.yarn:active{cursor:grabbing}
+.moves{flex:none;display:flex;gap:8px;padding:10px max(5vw,16px) max(14px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:thin;justify-content:safe center}
+.mv{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:6px 4px 8px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:500 12.5px Inter,sans-serif;cursor:pointer}
+.mv:hover{border-color:#c9c9c4}
+.mv.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.mv canvas{width:72px;height:58px;display:block}
+@media(max-width:560px){.brand .nm{display:none}.mv{width:76px}.mv canvas{width:64px;height:52px}}
+</style></head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
+  <button class="pill" type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path id="snd-w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="snd-x" d="m16 10 4 4m0-4-4 4"/></svg><span>Sound off</span></button>
+  <a class="btn" href="/#price">Get it · $2</a>
+</nav>
+<main class="arena" id="arena" aria-label="Mini's playground">
+  <div class="floor" id="floor"></div>
+  <canvas id="cat" aria-label="Mini the cat"></canvas>
+  <svg class="yarn" id="yarn" viewBox="0 0 100 100" role="img" aria-label="Yarn ball, drag and throw it">
+    <circle cx="50" cy="50" r="46" fill="#e76f7e"/>
+    <g fill="none" stroke="#c8495c" stroke-width="5" stroke-linecap="round"><path d="M12 38c20-8 58-6 78 10"/><path d="M8 58c26-4 56 4 80 20"/><path d="M30 10c-6 26 0 60 18 84"/><path d="M58 6c-10 30-6 60 14 86"/></g>
+    <path d="M86 70c10 6 12 18 4 26" fill="none" stroke="#c8495c" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <p class="hint" id="hint">Throw the yarn. Click Mini, or pick a move below.</p>
+</main>
+<div class="moves" id="moves" role="toolbar" aria-label="Moves"></div>
+<script src="cat.js"></script>
+<script src="playground.js"></script>
+</body></html>

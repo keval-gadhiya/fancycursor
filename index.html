@@ -253,7 +253,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
-    <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
+    <div class="links"><a href="#play">Play</a><a href="/playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
     <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
     <a class="btn sm" href="#download" id="navdl">Download free</a>
@@ -458,6 +458,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  oldPlayground: false,   // true shows the old dark playground section on this page (the new one is /playground)
   follow: false,    // true shows the small Mini that follows the mouse, and the "Mini on" button
   code: false,      // true shows the "Have a code?" box; codes are typed on Stripe's payment page instead
   hero: 'big',      // 'big': the big sharp Mini on the first screen; 'stage': the small Mini in the blue box
@@ -555,6 +556,7 @@ M.onChange = () => document.querySelectorAll('.toy[disabled]').forEach(b => b.di
 $('#snd').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; M.setSound(on); });
 const off = $('#catoff'); const syncOff = () => { off.setAttribute('aria-pressed', M.on); off.textContent = M.on ? 'Mini on' : 'Mini off'; };
 off.addEventListener('click', () => { M.setOn(!M.on); syncOff(); }); syncOff();
+if (!CONFIG.oldPlayground) $('#playground').hidden = true;
 if (!CONFIG.follow) { off.hidden = true; M.hide(); }
 if (CONFIG.hero === 'big') { $('#stage').hidden = true; $('#bigmini').hidden = false; M.setQuiet($('#bigmini')); const b = document.createElement('script'); b.src = 'big.js'; document.body.appendChild(b); }
 else M.setHome($('#stage'));
