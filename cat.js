@@ -29,7 +29,7 @@ function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); 
 async function loadGroup(g, layers) {
   if (!groups[g]) {
     const j = await (await fetch(FR + 'frames-' + g + '.json')).json();
-    man = man || j; groups[g] = j.groups[g];
+    man = man || j; groups[g] = j.groups[g]; if (g === 'hd') hdW = j.w;
   }
   const G = groups[g];
   await Promise.all(layers.filter(l => G.layers[l]).map(async l => {
@@ -41,6 +41,7 @@ async function loadGroup(g, layers) {
   }));
 }
 const BASE = ['base', 'top', 'top_m'];
+let hdW = 0;   // big screens: idle, walk and sleep drawn from 3x sharper frames
 const lookLayers = () => {
   const L = [];
   if (S.colour.toUpperCase() !== '#1C1C1E') L.push('fur', 'lines', 'eyes');
@@ -146,15 +147,16 @@ function wander(n) {            // before the mouse moves she strolls around by 
   if (!home || S.reduced) return homePoint();
   const r = home.getBoundingClientRect(), seen = r.bottom > 80 && r.top < innerHeight - 80;
   if (!wPt || n > wNext || (!seen && wPt.y < innerHeight * 0.5)) {
-    wPt = seen ? { x: r.left + r.width * (0.15 + Math.random() * 0.7), y: r.top + r.height * 0.78 }
+    wPt = seen ? { x: r.left + r.width * (0.15 + Math.random() * 0.7), y: floorY(r) }
                : { x: innerWidth * (0.1 + Math.random() * 0.8), y: innerHeight - 24 };
     wNext = n + 3 + Math.random() * 4;
   }
   return wPt;
 }
+function floorY(r) { const f = home.querySelector(".floor"); return f ? f.getBoundingClientRect().top + 3 : r.top + r.height * 0.78; }   // paws on the lit floor
 function homePoint() {
   if (!home) return { x: innerWidth * 0.7, y: innerHeight * 0.6 };
-  const r = home.getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.78 };
+  const r = home.getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: floorY(r) };
 }
 
 /* ---------- input ---------- */
@@ -210,8 +212,8 @@ function checkShake() {
 /* ---------- drawing one picture ---------- */
 function rectOf(g, layer, key) { const L = groups[g].layers[layer]; return L && L.f[key]; }
 function blit(src, r, k) { if (src && r) cx.drawImage(src, r[0], r[1], r[2], r[3], r[4] * k, r[5] * k, r[2] * k, r[3] * k); }
-function compose(g, key, mirror, k) {
-  const W = man.w, fur = hex(S.colour), lu = luma(fur), col = S.colour.toUpperCase() !== '#1C1C1E';
+function compose(g, key, mirror, k, W = man.w) {
+  const fur = hex(S.colour), lu = luma(fur), col = S.colour.toUpperCase() !== '#1C1C1E';
   const line = lu < .35 ? '#4d4d4d' : mix(fur, [0, 0, 0], .35), eye = S.eye || S.autoEye || (lu > .42 ? '#33241a' : '#eda833'), stripe = lu < .3 ? mix(fur, [255, 255, 255], .21) : mix(fur, [0, 0, 0], .3);
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
   cx.save(); if (mirror) { cx.translate(W * k, 0); cx.scale(-1, 1); }
@@ -311,7 +313,13 @@ function frame() {
   const cw = Math.ceil(man.w * k), ch = Math.ceil(man.h * k);
   if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; cv.style.width = man.w * css + 'px'; cv.style.height = man.h * css + 'px'; dirty = true; }
   const sig = key + mirror + cw + S.colour + S.eye + S.autoEye + JSON.stringify(S.looks);
-  if (sig !== lastSig || dirty) { lastSig = sig; dirty = false; compose(g, key, mirror, k); }
+  if (sig !== lastSig || dirty) {
+    lastSig = sig; dirty = false;
+    const H = groups.hd, hk = H && name + (+key.slice(name.length) & ~1);
+    const plain = !S.looks.scarf && !S.looks.glasses && !S.looks.cap && !S.looks.santa && S.colour.toUpperCase() === '#1C1C1E' && !S.eye;
+    if (H && plain && k > 1.2 && H.anims[name] && H.layers.base.f[hk] && atlases['hd-base'] && atlases['hd-base'].img) { compose('hd', hk, mirror, k * man.w / hdW, hdW); S.hd = hk; }
+    else { compose(g, key, mirror, k); S.hd = ''; }
+  }
   cv.style.transform = `translate3d(${(pos.x - man.atX * css).toFixed(1)}px,${(pos.y - man.atY * css).toFixed(1)}px,0)`;
   if (!started) { started = true; cv.style.opacity = 1; }
 }
@@ -334,6 +342,8 @@ S.boot = async () => {
     await loadGroup('dirs', ['base']);
     await loadGroup('play', BASE); S.toysReady = true; S.onChange && S.onChange();
     await loadGroup('more', BASE);
+    if (S.size >= 120 || (devicePixelRatio || 1) >= 2) await loadGroup('hd', ['base', 'eyes', 'stripes', 'socks']);
+    dirty = true;
     ensureLooks();
   }, 600);
 };

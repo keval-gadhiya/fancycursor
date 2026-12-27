@@ -293,6 +293,12 @@ body.paid .hero h1{font-size:clamp(44px,6vw,96px)}
 
 /* scroll: each section's headline and light rise in once */
 @media (prefers-reduced-motion:no-preference){.band:not(.hero) .head{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.band:not(.hero).in .head{opacity:1;transform:none}.pgbox{transition:filter 1.2s ease}.pg:not(.in) .pgbox{filter:brightness(.35)}}
+
+/* top bar: one line, same left edge as the page, phone fits */
+.links a{white-space:nowrap}
+nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
+.brand img{flex:none}
+@media(max-width:600px){nav .xbtn{display:none}nav .xbtn+#catoff,#catoff{margin-left:auto!important}}
 </style>
 </head>
 <body>
@@ -511,6 +517,7 @@ const CONFIG = {
   credit: '',   // '' hides it
   // PAID: on = show the price card instead of free downloads. checkout = the Lemon Squeezy checkout link (empty = "coming soon").
   // Codes are checked by the shop as a 100% discount at checkout: no code is ever written in this page.
+  hunt: false,   // the 12 hidden yarn balls and the score chip
   paid: { on: true, price: '$2', checkout: '' },
   mac: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-1.0.0.dmg', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
   win: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-Setup-1.0.0.exe', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
@@ -627,7 +634,7 @@ $('#groups').innerHTML = groups.map(g => `
 
 
 /* yarn hunt: balls of yarn hide around the page; walk Mini over them */
-{
+if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(); } else {
   const spots = [['#top',.08,.85],['#top',.46,.1],['#play',.9,.12],['#play',.04,.9],['#dress',.92,.2],['#dress',.6,.95],['#moves',.97,.04],['#moves',.02,.5],['#install',.95,.1],['#install',.5,.98],['#privacy',.9,.12],['.end',.06,.2]];
   const balls = [];
   spots.forEach(([sel, x, y]) => {
