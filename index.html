@@ -420,6 +420,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  hunt: false,   // true shows the 12 hidden yarn balls and the score badge
   mac: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-1.0.0.dmg', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
   win: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-Setup-1.0.0.exe', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
 };
@@ -523,7 +524,7 @@ $('#groups').innerHTML = groups.map(g => `
 
 
 /* yarn hunt: balls of yarn hide around the page; walk Mini over them */
-{
+if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(); } else {
   const spots = [['#top',.08,.85],['#top',.46,.1],['#play',.9,.12],['#play',.04,.9],['#dress',.92,.2],['#dress',.6,.95],['#moves',.97,.04],['#moves',.02,.5],['#install',.95,.1],['#install',.5,.98],['#privacy',.9,.12],['.end',.06,.2]];
   const balls = [];
   spots.forEach(([sel, x, y]) => {
