@@ -145,12 +145,13 @@ function perch(n) {
 function wander(n) {            // before the mouse moves she strolls around by herself, always in sight
   if (!home || S.reduced) return homePoint();
   const r = home.getBoundingClientRect(), seen = r.bottom > 80 && r.top < innerHeight - 80;
-  if (!wPt || n > wNext || (!seen && wPt.y < innerHeight * 0.5)) {
-    wPt = seen ? { x: r.left + r.width * (0.15 + Math.random() * 0.7), y: r.top + r.height * 0.78 }
-               : { x: innerWidth * (0.1 + Math.random() * 0.8), y: innerHeight - 24 };
-    wNext = n + 3 + Math.random() * 4;
-  }
-  return wPt;
+  if (!wPt || n > wNext) { wPt = { f: 0.15 + Math.random() * 0.7 }; wNext = n + 3 + Math.random() * 4; }
+  // follow the stage as the page scrolls; off stage she walks the bottom edge
+  let p = seen ? { x: r.left + r.width * wPt.f, y: r.top + r.height * 0.78 } : { x: innerWidth * wPt.f, y: innerHeight - 24 };
+  // never stand on the "runs on a computer" note: sit on its top edge instead
+  const note = document.querySelector('.phone-note'), q = note && note.offsetParent && note.getBoundingClientRect();
+  if (q && p.x > q.left && p.x < q.right && p.y > q.top && p.y - S.size < q.bottom) p = { x: p.x, y: q.top + 2 };
+  return p;
 }
 function homePoint() {
   if (!home) return { x: innerWidth * 0.7, y: innerHeight * 0.6 };
@@ -325,7 +326,7 @@ S.boot = async () => {
   await loadGroup('core', BASE);
   const hp = homePoint(), r0 = home && home.getBoundingClientRect();
   pos = S.reduced || !r0 ? { x: hp.x, y: hp.y } : { x: r0.left - 60, y: hp.y };   // she walks in from the left
-  wPt = hp; wNext = now() + 2.5;
+  wPt = { f: 0.5 }; wNext = now() + 2.5;
   lastMove = now(); lastT = now();
   requestAnimationFrame(frame);
   ensureLooks();

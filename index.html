@@ -224,6 +224,7 @@ section,header.band{position:relative}
 
 .xbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;min-width:40px;justify-content:center;border-radius:999px;color:var(--ink);text-decoration:none}
 .xbtn svg{width:20px;height:20px}
+nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
 nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 @media(max-width:760px){nav .xbtn{margin-left:auto}}
 @media(max-width:480px){nav .xbtn{display:none}nav .xbtn+#catoff{margin-left:auto}}
@@ -450,8 +451,9 @@ const CONFIG = {
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
   hunt: false,   // true shows the 12 hidden yarn balls and the score badge
-  // PAID: on = show the price card instead of free downloads. checkout = the Lemon Squeezy checkout link (empty = "coming soon").
-  // Codes are checked by the shop as a 100% discount at checkout: no code is ever written in this page.
+  // PAID: on = show the price card instead of free downloads. checkout = the shop link (empty = "coming soon").
+  // checkout = the Stripe Payment Link (with promotion codes allowed). A code typed on the page is passed on as ?prefilled_promo_code=,
+  // and Stripe decides if it is right: no code is ever written in this page.
   paid: { on: true, price: '$2', checkout: '' },
   mac: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-1.0.0.dmg', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
   win: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-Setup-1.0.0.exe', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
@@ -490,8 +492,8 @@ if (CONFIG.paid.on) {   // paid: one price card; buying gives both downloads
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-buy]'); if (!a) return;
     if (!P.checkout) { e.preventDefault(); toast('The shop opens very soon.'); return; }
-    const c = ($('#code') && $('#code').value || '').trim();
-    const u = new URL(P.checkout); if (c) u.searchParams.set('checkout[discount_code]', c);
+    const c = ($('#code') && $('#code').value || '').replace(/[^a-z0-9]/gi, '');   // Stripe codes are letters and numbers only
+    const u = new URL(P.checkout); if (c) u.searchParams.set('prefilled_promo_code', c);
     a.href = u.toString();
   });
 }
