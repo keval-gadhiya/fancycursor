@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <!-- APP NAME: change "Fancy Cursor" here (title + share tags) and in CONFIG at the bottom of this file. -->
 <title>Fancy Cursor</title>
-<meta name="claude:search" content="A playful download site for Fancy Cursor, a $2 desktop app where Mini, a little black cat, walks and plays beside your mouse pointer on Mac and Windows. On the page Mini is live: she follows your mouse or finger, reacts to clicks, scrolling and shaking, plays with toys and can be dressed up. Calm light page with download buttons, install steps and privacy notes.">
+<meta name="claude:search" content="A playful download site for Fancy Cursor, a free desktop app where Mini, a little black cat, walks and plays beside your mouse pointer on Mac and Windows. On the page Mini is live: she follows your mouse or finger, reacts to clicks, scrolling and shaking, plays with toys and can be dressed up. Calm light page with download buttons, install steps and privacy notes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
+<meta name="description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
 <meta property="og:title" content="Fancy Cursor – a little cat that walks with your mouse">
-<meta property="og:description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
+<meta property="og:description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
 <meta property="og:type" content="website">
 <!-- SHARE PICTURE: when the site has a real address, make this a full URL, e.g. https://example.com/media/share.png -->
 <meta property="og:image" content="https://fancycursor.pages.dev/media/share.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fancy Cursor – a little cat that walks with your mouse">
-<meta name="twitter:description" content="Meet Mini, a little black cat that walks with your mouse. $2 once, Mac and Windows.">
+<meta name="twitter:description" content="Meet Mini, a little black cat that walks with your mouse. Free for Mac and Windows.">
 <meta name="twitter:image" content="https://fancycursor.pages.dev/media/share.png">
 <meta name="theme-color" content="#fcfcfc">
 <link rel="icon" href="media/favicon.png">
@@ -88,6 +88,9 @@ body.paid .hero .more,body.paid .hero .lead{display:none}body.paid .hero h1{font
 .phone-note .btn{justify-self:start}
 body.is-phone .phone-note{display:grid}
 .stage{position:relative;aspect-ratio:16/11;border-radius:32px;background:var(--sky);overflow:hidden}
+.bigmini{height:min(70vh,660px);display:flex;justify-content:center;align-items:flex-end;align-self:center}
+.bigmini canvas{display:block;max-width:100%;-webkit-tap-highlight-color:transparent}
+@media(max-width:820px){.bigmini{order:-1;height:min(46vh,400px);margin-top:-24px}}
 .stage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--cream);border-top:2px solid #eadfca}
 .hint{position:absolute;z-index:3;left:0;right:0;top:12%;text-align:center;font:600 clamp(18px,2vw,24px)/1.2 "Inter Tight",Inter,sans-serif;padding:0 16px}
 .tries{position:absolute;z-index:3;left:12px;right:12px;top:calc(12% + 44px);margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -235,7 +238,6 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 .pr-code input{flex:1;min-width:140px;max-width:220px;min-height:40px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #d8d8d4;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink);text-transform:uppercase}
 .pr-code input::placeholder{text-transform:none;color:#9a9a9a}
 .pr-code input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -253,14 +255,14 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
     <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
     <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
-    <a class="btn sm" href="#download" id="navdl">Get it · $2</a>
+    <a class="btn sm" href="#download" id="navdl">Download free</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="txt">
-      <span class="free"><i>✓</i>$2 once · Mac and Windows</span>
+      <span class="free"><i>✓</i>Free for everyone</span>
       <h1>A little black cat that walks with your mouse.</h1>
       <p class="lead">Meet Mini. She lives on your screen. She follows your pointer, chases a ball, naps when you stop and nods along to your music. On Mac and Windows.</p>
       <p class="more">Mini is the first <span class="nm">Fancy Cursor</span> character. More are coming.</p>
@@ -277,6 +279,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
         <button class="btn sm ghost" id="copy" type="button">Copy link</button>
       </div>
     </div>
+    <div class="bigmini" id="bigmini" hidden></div>
     <div class="stage" id="stage">
       <div class="floor"></div>
       <p class="hint" id="hint">Bring your mouse here. She plays with you.</p>
@@ -424,7 +427,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
   <div class="wrap">
     <div class="t">
       <h2>Give your pointer a friend.</h2>
-      <p class="lead" data-paid="One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.">One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.</p>
+      <p class="lead" data-paid="One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.">Free for everyone. Mac and Windows. Mini is the first character, and more are on the way.</p>
       <div class="dl" id="download2"></div>
     </div>
     <img src="media/icon.png" alt="Fancy Cursor app icon: Mini peeking over the edge">
@@ -434,7 +437,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 <footer>
   <div class="wrap">
     <span>© 2027 <span id="maker">Keval Gadhiya</span></span>
-    <span data-paid="Fancy Cursor: pay once, yours to keep."><span class="nm">Fancy Cursor</span>: pay once, yours to keep.</span>
+    <span data-paid="Fancy Cursor: pay once, yours to keep."><span class="nm">Fancy Cursor</span> is free for everyone.</span>
     <!-- CREDIT: placeholder, Keval decides the wording or removes it -->
     <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg>@KevalGadhiya13</a>
     <span class="credit" id="credit">Inspired by catcursor.space</span>
@@ -452,10 +455,12 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  code: false,      // true shows the "Have a code?" box; codes are typed on Stripe's payment page instead
+  hero: 'big',      // 'big': the big sharp Mini on the first screen; 'stage': the small Mini in the blue box
   dress: false,     // true shows the Dress her up section and its menu link
   colours: false,   // true shows the Coat and Eyes rows in Dress her up
   hunt: false,   // true shows the 12 hidden yarn balls and the score badge
-  // PAID: on = show the price card instead of the downloads. checkout = the shop link (empty = "coming soon").
+  // PAID: on = show the price card instead of free downloads. checkout = the shop link (empty = "coming soon").
   // checkout = the Stripe Payment Link (with promotion codes allowed). A code typed on the page is passed on as ?prefilled_promo_code=,
   // and Stripe decides if it is right: no code is ever written in this page.
   paid: { on: true, price: '$2', checkout: '' },
@@ -485,7 +490,7 @@ const btn = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${CONFIG[k].url 
 if (CONFIG.paid.on) {   // paid: one price card; buying gives both downloads
   const P = CONFIG.paid, go = P.checkout || '#';
   document.body.classList.add('paid');
-  $('#price').hidden = false; if (!P.checkout) document.querySelector('.pr-code').hidden = true; $('#download').remove(); $('#pr-amt').textContent = P.price;
+  $('#price').hidden = false; if (!CONFIG.code) document.querySelector('.pr-code').hidden = true; $('#download').remove(); $('#pr-amt').textContent = P.price;
   const buy = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${go}" data-buy="${k}"><svg><use href="#${icon[k]}"/></svg>Get it for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
   $('#buy').innerHTML = order.map(buy).join('');
   $('#download2').innerHTML = order.map(buy).join('');
@@ -546,7 +551,8 @@ M.onChange = () => document.querySelectorAll('.toy[disabled]').forEach(b => b.di
 $('#snd').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; M.setSound(on); });
 const off = $('#catoff'); const syncOff = () => { off.setAttribute('aria-pressed', M.on); off.textContent = M.on ? 'Mini on' : 'Mini off'; };
 off.addEventListener('click', () => { M.setOn(!M.on); syncOff(); }); syncOff();
-M.setHome($('#stage'));
+if (CONFIG.hero === 'big') { $('#stage').hidden = true; $('#bigmini').hidden = false; M.setQuiet($('#bigmini')); const b = document.createElement('script'); b.src = 'big.js'; document.body.appendChild(b); }
+else M.setHome($('#stage'));
 M.boot().then(() => { $('#hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Touch and drag. She follows your finger.' : "Bring your mouse here. She plays with you."; });
 
 /* moves */
