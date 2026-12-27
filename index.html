@@ -253,6 +253,9 @@ nav{background:rgba(16,9,4,.82)}
 .pill[aria-pressed=true]{background:rgba(255,237,215,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .score{background:#1a110a;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .toast{background:#382416;color:var(--ink)}
+.xbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;min-width:40px;justify-content:center;border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.xbtn svg{width:20px;height:20px}
+nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px!important}@media(max-width:760px){nav .xbtn{margin-left:auto}}
 @media(max-width:480px){.brand span,.brand{font-size:0}.brand img{width:34px;height:34px}}
 .pgmark{color:#3a2a1c}
 /* first screen: things rise in once */
@@ -264,16 +267,17 @@ nav{background:rgba(16,9,4,.82)}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></symbol>
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.4-1v7.1H3V5.5zm0 13l7.4 1v-7H3v6zm8.3 1.1L21 21v-8.4h-9.7v7zm0-15.2v7.2H21V3l-9.7 1.4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-apple" viewBox="0 0 24 24" fill="none"><path d="M12 5.75C12 3.75 13.5 1.75 15.5 1.75C15.5 3.75 14 5.75 12 5.75Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.5 8.09001C11.9851 8.09001 11.5867 7.92646 11.1414 7.74368C10.5776 7.51225 9.93875 7.25 8.89334 7.25C7.02235 7.25 4 8.74945 4 12.7495C4 17.4016 7.10471 22.25 9.10471 22.25C9.77426 22.25 10.3775 21.9871 10.954 21.7359C11.4815 21.5059 11.9868 21.2857 12.5 21.2857C13.0132 21.2857 13.5185 21.5059 14.046 21.7359C14.6225 21.9871 15.2257 22.25 15.8953 22.25C17.2879 22.25 18.9573 19.8992 20 16.9008C18.3793 16.2202 17.338 14.618 17.338 12.75C17.338 11.121 18.2036 10.0398 19.5 9.25C18.5 7.75 17.0134 7.25 15.9447 7.25C14.8993 7.25 14.2604 7.51225 13.6966 7.74368C13.2514 7.92646 13.0149 8.09001 12.5 8.09001Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="none"><path d="M13 3H11C7.22876 3 5.34315 3 4.17157 4.17157C3 5.34315 3 7.22876 3 11V13C3 16.7712 3 18.6569 4.17157 19.8284C5.34315 21 7.22876 21 11 21H13C16.7712 21 18.6569 21 19.8284 19.8284C21 18.6569 21 16.7712 21 13V11C21 7.22876 21 5.34315 19.8284 4.17157C18.6569 3 16.7712 3 13 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 3V21M3 12H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
   <symbol id="i-yarn" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#d9466f" stroke="#fff" stroke-width="2.5"/><path d="M6 11c6 1 12 5 16 12M9 6c4 4 7 10 7 18M20 5c-3 5-4 12-2 19M4 17c7-2 14-1 21 3" fill="none" stroke="#a62a50" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
 </svg>
 
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
     <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress">Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
+    <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
     <a class="btn sm" href="#download" id="navdl">Download free</a>
   </div>
@@ -458,6 +462,7 @@ nav{background:rgba(16,9,4,.82)}
     <span>© 2027 <span id="maker">Keval Gadhiya</span></span>
     <span data-paid="Fancy Cursor: pay once, yours to keep."><span class="nm">Fancy Cursor</span> is free for everyone.</span>
     <!-- CREDIT: placeholder, Keval decides the wording or removes it -->
+    <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg>@KevalGadhiya13</a>
     <span class="credit" id="credit">Inspired by catcursor.space</span>
   </div>
 </footer>
