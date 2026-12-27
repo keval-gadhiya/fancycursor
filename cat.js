@@ -380,6 +380,7 @@ S.play = a => { if (S.on) page.play(a); };
 S.refresh = () => { S.save(); ensureLooks(); redrawAll(); };
 S.debug = () => ({ page: page.act(), stage: stageCat && stageCat.act(), groups: Object.keys(groups), loaded: Object.keys(atlases).filter(k => atlases[k].img) });
 S.where = () => page.shown ? page.where() : null;
+S.hide = () => { S.on = false; page.cv.style.display = 'none'; };   // page Mini switched off by the site (not saved)
 S.setOn = on => { S.on = on; page.cv.style.display = on ? '' : 'none'; S.save(); };
 
 function loop() {

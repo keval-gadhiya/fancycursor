@@ -231,7 +231,8 @@ section,header.band{position:relative}
 nav .wrap{max-width:calc(1240px + 2*max(5vw,16px))}
 nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 @media(max-width:760px){nav .xbtn{margin-left:auto}}
-@media(max-width:480px){nav .xbtn{display:none}nav .xbtn+#catoff{margin-left:auto}}
+@media(max-width:480px){nav .xbtn{display:none}nav .xbtn+#catoff{margin-left:auto}nav .xbtn+#catoff[hidden]+.btn{margin-left:auto}}
+[hidden]{display:none!important}
 .pv svg{width:36px;height:36px}
 .pr-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pr-code label{font-size:14px;color:var(--soft)}
@@ -455,6 +456,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  follow: false,    // true shows the small Mini that follows the mouse, and the "Mini on" button
   code: false,      // true shows the "Have a code?" box; codes are typed on Stripe's payment page instead
   hero: 'big',      // 'big': the big sharp Mini on the first screen; 'stage': the small Mini in the blue box
   dress: false,     // true shows the Dress her up section and its menu link
@@ -551,6 +553,7 @@ M.onChange = () => document.querySelectorAll('.toy[disabled]').forEach(b => b.di
 $('#snd').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; M.setSound(on); });
 const off = $('#catoff'); const syncOff = () => { off.setAttribute('aria-pressed', M.on); off.textContent = M.on ? 'Mini on' : 'Mini off'; };
 off.addEventListener('click', () => { M.setOn(!M.on); syncOff(); }); syncOff();
+if (!CONFIG.follow) { off.hidden = true; M.hide(); }
 if (CONFIG.hero === 'big') { $('#stage').hidden = true; $('#bigmini').hidden = false; M.setQuiet($('#bigmini')); const b = document.createElement('script'); b.src = 'big.js'; document.body.appendChild(b); }
 else M.setHome($('#stage'));
 M.boot().then(() => { $('#hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Touch and drag. She follows your finger.' : "Bring your mouse here. She plays with you."; });
