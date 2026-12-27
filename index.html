@@ -448,7 +448,8 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
-  credit: '',   // '' hides it
+  credit: '',
+  hunt: false,   // true shows the 12 hidden yarn balls and the score badge   // '' hides it
   // PAID: on = show the price card instead of free downloads. checkout = the Lemon Squeezy checkout link (empty = "coming soon").
   // Codes are checked by the shop as a 100% discount at checkout: no code is ever written in this page.
   paid: { on: true, price: '$2', checkout: '' },
@@ -574,7 +575,7 @@ $('#groups').innerHTML = groups.map(g => `
 
 
 /* yarn hunt: balls of yarn hide around the page; walk Mini over them */
-{
+if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(); } else {
   const spots = [['#top',.08,.85],['#top',.46,.1],['#play',.9,.12],['#play',.04,.9],['#dress',.92,.2],['#dress',.6,.95],['#moves',.97,.04],['#moves',.02,.5],['#install',.95,.1],['#install',.5,.98],['#privacy',.9,.12],['.end',.06,.2]];
   const balls = [];
   spots.forEach(([sel, x, y]) => {
