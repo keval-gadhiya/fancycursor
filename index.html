@@ -44,7 +44,7 @@ img,video,svg{display:block;max-width:100%}
 .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(252,252,252,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav{position:sticky;top:0;z-index:5;background:#fcfcfc;border-bottom:1px solid transparent;transition:border-color .2s}
 nav.lined{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
@@ -249,7 +249,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
-    <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress">Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
+    <div class="links"><a href="#play">Play</a><a href="#playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
     <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
     <a class="btn sm" href="#download" id="navdl">Get it · $2</a>
@@ -328,7 +328,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
   </div>
 </section>
 
-<section class="band colours" id="dress" aria-labelledby="col-h">
+<section class="band colours" id="dress" data-dress aria-labelledby="col-h">
   <div class="wrap" style="display:grid;gap:22px">
     <div class="head" style="margin-bottom:0">
       <h2 id="col-h">Dress her up</h2>
@@ -451,6 +451,7 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  dress: false,     // true shows the Dress her up section and its menu link
   colours: false,   // true shows the Coat and Eyes rows in Dress her up
   hunt: false,   // true shows the 12 hidden yarn balls and the score badge
   // PAID: on = show the price card instead of the downloads. checkout = the shop link (empty = "coming soon").
@@ -521,6 +522,11 @@ const COATS = [['Black','#1C1C1E','Amber'],['Mini orange','#E8A15C','Green'],['G
 const EYES = [['Auto',''],['Amber','#EDA833'],['Green','#6FBF4A'],['Blue','#4FA3E0'],['Copper','#C8682C'],['Pink','#F08AB0'],['White','#F7F5F0'],['Black','#1A1A1A']];
 const SIZES = [['Small',64],['Medium',96],['Large',128]];
 const LOOKS = [['stripes','Stripes'],['socks','White paws'],['scarf','Scarf'],['cap','Cap'],['glasses','Glasses'],['santa','Santa hat']];
+if (!CONFIG.dress) {   // Dress her up hidden for now: everyone gets her default look and size
+  document.querySelectorAll('[data-dress]').forEach(e => e.hidden = true);
+  Object.assign(M.looks, { stripes: true, socks: true, scarf: false, glasses: false, cap: false, santa: false });
+  M.size = matchMedia('(pointer: coarse)').matches ? 72 : 96; M.refresh();
+}
 if (!CONFIG.colours) {   // colours hidden for now: back to black with amber eyes
   document.querySelectorAll('[data-col]').forEach(e => e.hidden = true);
   if (M.colour.toUpperCase() !== '#1C1C1E' || M.eye || M.autoEye) { M.colour = '#1C1C1E'; M.eye = ''; M.autoEye = ''; M.refresh(); }
