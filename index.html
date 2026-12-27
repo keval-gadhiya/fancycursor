@@ -74,6 +74,15 @@ nav .btn{margin-left:4px}
 .btn .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--eye);color:#111}
 .free i{width:20px;height:20px;border-radius:50%;background:var(--eye);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
 .dl{display:flex;flex-wrap:wrap;gap:12px}
+.price{display:grid;gap:16px;padding:22px;border-radius:24px;background:#fff;box-shadow:0 1px 0 #eadfca,0 18px 40px -24px rgba(0,0,0,.25);max-width:440px}
+.pr-top{display:flex;align-items:center;gap:14px}
+.pr-top b{font:700 56px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.pr-top span{font-size:14px;line-height:1.3;color:var(--soft)}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.price li{display:flex;gap:10px;align-items:center;font-size:15px}
+.price li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--eye);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.pr-code{font-size:14px;color:var(--soft)}
+body.paid .hero .stage{aspect-ratio:1/1}
 .meta{font-size:14px;color:var(--soft)}
 .phone-note{display:none;gap:10px;padding:16px;border-radius:18px;background:var(--sky);font-size:15px}
 .phone-note .btn{justify-self:start}
@@ -239,6 +248,12 @@ section,header.band{position:relative}
       <h1>A little black cat that walks with your mouse.</h1>
       <p class="lead">Meet Mini. She lives on your screen. She follows your pointer, chases a ball, naps when you stop and nods along to your music. On Mac and Windows.</p>
       <p class="more">Mini is the first <span class="nm">Fancy Cursor</span> character. More are coming.</p>
+      <div class="price" id="price" hidden>
+        <div class="pr-top"><b id="pr-amt"></b><span>once<br>yours to keep</span></div>
+        <ul><li>Mac and Windows, one price</li><li>Every move, look and colour</li><li>New characters as they come</li></ul>
+        <div class="dl" id="buy"></div>
+        <p class="pr-code">Have a code? Enter it at checkout.</p>
+      </div>
       <div class="dl" id="download"></div>
       <p class="meta" id="dlmeta"></p>
       <div class="phone-note">
@@ -393,7 +408,7 @@ section,header.band{position:relative}
   <div class="wrap">
     <div class="t">
       <h2>Give your pointer a friend.</h2>
-      <p class="lead">Free for everyone. Mac and Windows. Mini is the first character, and more are on the way.</p>
+      <p class="lead" data-paid="One small price, yours to keep. Mac and Windows. Mini is the first character, and more are on the way.">Free for everyone. Mac and Windows. Mini is the first character, and more are on the way.</p>
       <div class="dl" id="download2"></div>
     </div>
     <img src="media/icon.png" alt="Fancy Cursor app icon: Mini peeking over the edge">
@@ -403,7 +418,7 @@ section,header.band{position:relative}
 <footer>
   <div class="wrap">
     <span>© 2027 <span id="maker">Keval Gadhiya</span></span>
-    <span><span class="nm">Fancy Cursor</span> is free for everyone.</span>
+    <span data-paid="Fancy Cursor: pay once, yours to keep."><span class="nm">Fancy Cursor</span> is free for everyone.</span>
     <!-- CREDIT: placeholder, Keval decides the wording or removes it -->
     <span class="credit" id="credit">Inspired by catcursor.space</span>
   </div>
@@ -420,6 +435,9 @@ const CONFIG = {
   name: 'Fancy Cursor',      // app name, shown everywhere on the page (Mini is the cat)
   maker: 'Keval Gadhiya',
   credit: '',   // '' hides it
+  // PAID: on = show the price card instead of free downloads. checkout = the Lemon Squeezy checkout link (empty = "coming soon").
+  // Codes are checked by the shop as a 100% discount at checkout: no code is ever written in this page.
+  paid: { on: true, price: '$2', checkout: '' },
   mac: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-1.0.0.dmg', file: '.dmg', version: '1.0.0', size: '1 MB', min: 'macOS 14 or newer, Apple chip and Intel', tag: '' },
   win: { url: 'https://github.com/keval-gadhiya/fancycursor/releases/download/v1.0.0/Fancy-Cursor-Setup-1.0.0.exe', file: '.exe', version: '1.0.0', size: '108 MB', min: 'Windows 10 or 11, 64-bit', tag: 'Beta' }
 };
@@ -443,6 +461,18 @@ const label = { mac: 'Mac', win: 'Windows' }, icon = { mac: 'i-apple', win: 'i-w
 const metaTxt = k => { const c = CONFIG[k]; return `Version ${c.version} · ${c.size} · ${c.min}`; };
 const btn = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${CONFIG[k].url || '#'}" data-os="${k}"><svg><use href="#${icon[k]}"/></svg>Download for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
 ['#download', '#download2'].forEach(s => $(s).innerHTML = order.map(btn).join(''));
+if (CONFIG.paid.on) {   // paid: one price card; buying gives both downloads
+  const P = CONFIG.paid, go = P.checkout || '#';
+  document.body.classList.add('paid');
+  $('#price').hidden = false; $('#download').remove(); $('#pr-amt').textContent = P.price;
+  const buy = (k, i) => `<a class="btn${i ? ' ghost' : ''}" href="${go}" data-buy="${k}"><svg><use href="#${icon[k]}"/></svg>Get it for ${label[k]}${CONFIG[k].tag ? `<span class="tag">${CONFIG[k].tag}</span>` : ''}</a>`;
+  $('#buy').innerHTML = order.map(buy).join('');
+  $('#download2').innerHTML = order.map(buy).join('');
+  document.querySelector('.free').innerHTML = `<i>✓</i>${P.price} once · Mac and Windows`;
+  $('#navdl').textContent = `Get it · ${P.price}`;
+  document.querySelectorAll('[data-paid]').forEach(e => e.textContent = e.dataset.paid);
+  document.addEventListener('click', e => { if (e.target.closest('[data-buy]') && !P.checkout) { e.preventDefault(); toast('The shop opens very soon.'); } });
+}
 $('#dlmeta').textContent = `${label[order[0]]}: ${metaTxt(order[0])}`;
 document.querySelectorAll('[data-meta]').forEach(e => e.textContent = `${CONFIG[e.dataset.meta].file} · ${metaTxt(e.dataset.meta)}`);
 if (isWin) { $('#os-win').parentNode.prepend($('#os-win')); const w = document.querySelector('[data-part=win]'); w && w.parentNode.prepend(w); }
