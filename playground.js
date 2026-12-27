@@ -197,7 +197,7 @@ function thumb(m) {
   const mv = man.moves[m], i = Math.floor(mv.n * (m === 'walk' || m === 'run' ? 0.2 : 0.5)), img = sheets[mv.sheets[Math.floor(i / mv.per)]];
   const j = i % mv.per, t = btns[m].querySelector('canvas'), x = t.getContext('2d');
   x.clearRect(0, 0, t.width, t.height);
-  const sw = man.w * 0.86, sh = man.h * 0.78, k = Math.min(t.width / sw, t.height / sh);   // the part of the frame she fills
+  const sw = man.w * (m === "ball" || m === "butterfly" ? 1 : 0.86), sh = man.h * 0.78, k = Math.min(t.width / sw, t.height / sh);   // the part of the frame she fills
   x.drawImage(img, (j % mv.cols) * man.w, Math.floor(j / mv.cols) * man.h + man.h - sh, sw, sh, (t.width - sw * k) / 2, t.height - sh * k, sw * k, sh * k);
 }
 
