@@ -94,6 +94,7 @@ function play(name) {
     const s = ac.createBufferSource(); s.buffer = sbuf[name]; s.connect(ac.destination); s.start();
   } catch (_) {}
 }
+S.sfx = n => play(n);
 S.setSound = on => { S.sound = on; if (on) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); play('mew'); } };
 
 /* ---------- shared drawing ---------- */
@@ -351,14 +352,18 @@ const inStage = e => { if (!stageEl) return null; const r = stageEl.getBoundingC
 const route = e => { const p = inStage(e); return p ? [stageCat, p, page] : [page, { x: e.clientX, y: e.clientY }, stageCat]; };
 
 S.setHome = el => { stageEl = el; };
+let quietEl = null; S.setQuiet = el => { quietEl = el; };   // over this (the big Mini) the small one steps aside
+const inQuiet = e => { if (!quietEl) return false; const r = quietEl.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
 addEventListener('pointermove', e => {
   if (S.reduced) return;
+  if (inQuiet(e)) { page.leave(); return; }
   const [c, p, other] = route(e);
   if (other && other.mouse) other.leave();
   if (e.pointerType === 'touch' && c === page) return;   // on phones the page cat stays put; the stage cat follows the finger
   if (c) c.move(p, e);
 }, { passive: true });
 addEventListener('pointerdown', e => {
+  if (inQuiet(e)) return;
   if (!S.on && !inStage(e)) return;
   const [c, p, other] = route(e);
   if (other && other.mouse) other.leave();
