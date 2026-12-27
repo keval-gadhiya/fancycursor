@@ -89,9 +89,10 @@ body.paid .hero .more,body.paid .hero .lead{display:none}body.paid .hero h1{font
 body.is-phone .phone-note{display:grid}
 .stage{position:relative;aspect-ratio:16/11;border-radius:32px;background:var(--sky);overflow:hidden}
 .stage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--cream);border-top:2px solid #eadfca}
-.hint{position:absolute;left:0;right:0;top:12%;text-align:center;font:600 clamp(18px,2vw,24px)/1.2 "Inter Tight",Inter,sans-serif;padding:0 16px}
-.tries{position:absolute;left:12px;right:12px;top:calc(12% + 44px);margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.tries li{background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--soft)}
+.hint{position:absolute;z-index:3;left:0;right:0;top:12%;text-align:center;font:600 clamp(18px,2vw,24px)/1.2 "Inter Tight",Inter,sans-serif;padding:0 16px}
+.tries{position:absolute;z-index:3;left:12px;right:12px;top:calc(12% + 44px);margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tries button{background:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 13px/1.4 inherit;font-family:inherit;color:var(--soft);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.tries button:hover,.tries button.on{background:var(--ink,#111);color:#fff;transform:translateY(-1px)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;aspect-ratio:4/3}}
 @media(pointer:coarse){.tries{display:none}}
 .brand,#catoff,nav .btn{white-space:nowrap}
@@ -278,9 +279,9 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
     </div>
     <div class="stage" id="stage">
       <div class="floor"></div>
-      <p class="hint" id="hint">Move your mouse. She's coming.</p>
+      <p class="hint" id="hint">Bring your mouse here. She plays with you.</p>
       <ul class="tries" aria-label="Things to try">
-        <li>Click</li><li>Right click</li><li>Scroll</li><li>Shake the mouse fast</li><li>Wiggle gently over her</li><li>Drag</li><li>Wait a little</li>
+        <li><button type="button" data-act="swatL">Click</button></li><li><button type="button" data-act="swatR">Right click</button></li><li><button type="button" data-act="roll">Scroll</button></li><li><button type="button" data-act="dizzy">Shake the mouse fast</button></li><li><button type="button" data-act="purr">Wiggle gently over her</button></li><li><button type="button" data-act="hold">Drag</button></li><li><button type="button" data-act="wait">Wait a little</button></li>
       </ul>
     </div>
   </div>
@@ -546,7 +547,7 @@ $('#snd').addEventListener('click', e => { const on = e.currentTarget.getAttribu
 const off = $('#catoff'); const syncOff = () => { off.setAttribute('aria-pressed', M.on); off.textContent = M.on ? 'Mini on' : 'Mini off'; };
 off.addEventListener('click', () => { M.setOn(!M.on); syncOff(); }); syncOff();
 M.setHome($('#stage'));
-M.boot().then(() => { $('#hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Touch and drag. She follows your finger.' : "Move your mouse. She's coming."; });
+M.boot().then(() => { $('#hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Touch and drag. She follows your finger.' : "Bring your mouse here. She plays with you."; });
 
 /* moves */
 const groups = [
@@ -604,7 +605,7 @@ if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(
   const hunt = () => {
     requestAnimationFrame(hunt);
     if (!M.on || !M.where) return;
-    const p = M.where(), reach = p.s * 0.55;
+    const p = M.where(); if (!p) return; const reach = p.s * 0.55;
     for (const b of balls) {
       if (b.dataset.got) continue;
       const r = b.getBoundingClientRect();
@@ -644,7 +645,7 @@ if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(
   const size = () => box.getBoundingClientRect();
   const floorY = () => size().height * 0.86 - R;
   x = size().width * 0.5; y = floorY();
-  new IntersectionObserver(es => $('#score').classList.toggle('away', es[0].isIntersecting), { threshold: 0.15 }).observe(box);
+  new IntersectionObserver(es => $('#score') && $('#score').classList.toggle('away', es[0].isIntersecting), { threshold: 0.15 }).observe(box);
   ball.addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation(); ball.setPointerCapture(e.pointerId);
     const r = size(); drag = { dx: e.clientX - r.left - x, dy: e.clientY - r.top - y }; hist = []; active = true;
@@ -677,7 +678,7 @@ if (!CONFIG.hunt) { const e = document.getElementById('score'); if (e) e.remove(
       // Mini reaches a slow ball: she swats it away
       if (active && M.where && n - kickAt > 900) {
         const p = M.where(), bx = r.left + x, by = r.top + y;
-        if (Math.hypot(p.x - bx, p.y - by - 10) < p.s * 0.5 && Math.hypot(vx, vy) < 160) {
+        if (p && Math.hypot(p.x - bx, p.y - by - 10) < p.s * 0.5 && Math.hypot(vx, vy) < 160) {
           kickAt = n; vx = (bx > p.x ? 1 : -1) * (380 + Math.random() * 320); vy = -420 - Math.random() * 300;
           M.play(bx > p.x ? 'swatL' : 'swatR');
         }
