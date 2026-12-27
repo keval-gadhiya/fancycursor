@@ -1,1 +1,0 @@
-{ "redirects": [ { "source": "/:path*", "destination": "https://fancycursor.pages.dev/:path*", "permanent": true } ] }
