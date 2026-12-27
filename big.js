@@ -28,10 +28,12 @@ function draw() {
   cx.clearRect(0, 0, cv.width, cv.height);
   cx.imageSmoothingQuality = 'high';
   cx.drawImage(img, sx, sy, man.w, man.h, 0, 0, cv.width, cv.height);
-  drawn = key;
+  drawn = key; cv.dataset.move = move;
 }
 /* what she does next: a few smooth moves, then back to breathing */
-const BIG = [['wake'], ['sit', 'sit'], ['meow'], ['lieDown', 'sleep', 'sleep', 'wake'], ['sit']];
+/* she plays every move, one after another, forever */
+const SHOW = [['wake'], ['sit', 'sit'], ['meow'], ['purr'], ['lieDown', 'sleep', 'sleep', 'wake'], ['sit', 'meow']];
+let showAt = 0;
 function play(list) { queue = list.filter(m => man.moves[m]); next(); }
 function next() {
   const m = queue.shift();
@@ -45,7 +47,7 @@ function tick(now) {
   while (acc >= step) {
     acc -= step; f++;
     if (f >= man.moves[move].n) {
-      if (move === 'idle' && !queue.length) { f = 0; if (now / 1000 > nextBig) { nextBig = now / 1000 + 7 + Math.random() * 5; play(BIG[Math.floor(Math.random() * BIG.length)].slice()); } }
+      if (move === 'idle' && !queue.length) { f = 0; if (now / 1000 > nextBig) { nextBig = now / 1000 + 2; play(SHOW[showAt++ % SHOW.length].slice()); } }
       else next();
     }
   }
@@ -55,7 +57,7 @@ let pet = 0;
 cv.addEventListener('click', () => {
   if (reduced || !man) return;
   const a = pet++ % 2 ? 'meow' : 'purr';
-  play([a]); nextBig = performance.now() / 1000 + 8;
+  play([a]); nextBig = performance.now() / 1000 + 4;
   const M = window.Mini; if (M && M.sfx) M.sfx(a);
 });
 cv.style.cursor = 'pointer';
