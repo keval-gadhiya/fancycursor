@@ -291,7 +291,7 @@ function makeCat(stage) {
     wasWalking = walking;
     if (!walking || act) { octNow = null; shown = null; }
     phase += speed * dt * Math.PI / ((runNow ? 28 : 16) * u);
-    if (facingLeft ? vel.x > 40 : vel.x < -40) facingLeft = !facingLeft; else if (!walking && mouse) facingLeft = side > 0;   // turns only on a clear move the other way
+    if (facingLeft ? vel.x > 30 : vel.x < -30) facingLeft = !facingLeft; else if (!walking && mouse) facingLeft = side > 0;   // turns only on a clear move the other way
 
     const idle = n - lastMove;
     if (!stage && !act && !walking && !playedRest && idle > 14 && n - lastSelf > 30 && S.toysReady && !asleep) {
@@ -330,11 +330,14 @@ function makeCat(stage) {
           // what shows changes only once the new view is wanted for a moment and the old one has shown for 0.12 s: nothing flashes;
           // turning round always passes through facing you, never a mirror jump
           let lf = flipS < 0;
-          if (shown && lf !== shown.left && shown.dir !== 2 && groups.dirs) dir = 2;
+          // the pointer is now the other way: turn at once through facing you (never walks backwards), no other view in between
+          const turnWanted = groups.dirs && shown && Math.abs(ax) > 80 && (ax < 0) !== shown.left;
+          if (shown && groups.dirs && (turnWanted || lf !== shown.left) && shown.dir !== 2 && t - shownT >= .12) { shown = { dir: 2, left: shown.left }; shownT = candT = t; }
+          if (turnWanted && lf === shown.left) dir = 2;
           if (!shown) { shown = { dir, left: lf }; shownT = t; }
           else if (dir !== shown.dir || lf !== shown.left) {
             if (!cand || cand.dir !== dir || cand.left !== lf) { cand = { dir, left: lf }; candT = t; }
-            if (t - shownT >= .12 && t - candT >= .04) { shown = { dir, left: lf }; shownT = t; }
+            if (t - shownT >= .12 && t - candT >= .04 && (speed > 60 || lf !== shown.left)) { shown = { dir, left: lf }; shownT = t; }
           }
           dir = shown.dir; walkLeft = shown.left;
           const nm = dir > 0 ? `d${dir}${gait}` : gait, cnt = groups[groupOf(nm)].anims[nm];
