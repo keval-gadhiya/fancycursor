@@ -141,7 +141,7 @@ function makeCat(stage) {
     : 'position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s';
   if (!stage) cv.id = 'mini';
   const C = { cv, mouse: null, shown: false };
-  let pos = { x: -200, y: -200 }, vel = { x: 0, y: 0 }, phase = 0, facingLeft = false, side = 1, flipS = 1;
+  let pos = { x: -200, y: -200 }, vel = { x: 0, y: 0 }, phase = 0, facingLeft = false, side = 1, flipS = 1, wasWalking = false, octNow = null, octT = 0;
   let lastMove = now(), act = null, actStart = 0, actEnd = 0, asleep = false, nextSnore = 0;
   let down = false, downAt = 0, downPt = null, lastShake = -9, lastSelf = -99, playedRest = false, pendingToy = null;
   let sounds = new Set(), dirty = true, lastSig = '', pKey = '', pPt = null, sleepUntil = 0;
@@ -284,9 +284,11 @@ function makeCat(stage) {
     const kk = Math.min(1, dt * 12);
     vel.x += (ax - vel.x) * kk; vel.y += (ay - vel.y) * kk; pos.x += vel.x * dt; pos.y += vel.y * dt;
     if (stage && act !== 'hold') { pos.y = floorY(); vel.y = 0; }
-    const speed = Math.hypot(vel.x, vel.y), walking = speed > 25, runNow = speed > 600;
+    const speed = Math.hypot(vel.x, vel.y), walking = speed > (wasWalking ? 15 : 25), runNow = speed > 600;   // a small hold: no blink between walk and still
+    wasWalking = walking;
+    if (!walking || act) octNow = null;
     phase += speed * dt * Math.PI / ((runNow ? 28 : 16) * u);
-    if (Math.abs(vel.x) > 30) facingLeft = vel.x < 0; else if (speed < 25 && mouse) facingLeft = side > 0;
+    if (facingLeft ? vel.x > 40 : vel.x < -40) facingLeft = !facingLeft; else if (!walking && mouse) facingLeft = side > 0;   // turns only on a clear move the other way
 
     const idle = n - lastMove;
     if (!stage && !act && !walking && !playedRest && idle > 14 && n - lastSelf > 30 && S.toysReady && !asleep) {
@@ -313,7 +315,13 @@ function makeCat(stage) {
         if (asleep) { key = 'sleep' + (Math.floor(t * 15) % groups.core.anims.sleep); if (t > nextSnore) { play('snore'); nextSnore = t + 3.2; } }
         else if (walking) {
           const cyc = (phase / (2 * Math.PI)) % 1, gait = runNow ? 'run' : 'walk';
-          const ang = Math.atan2(-vel.y, vel.x), oct = (Math.round(ang / (Math.PI / 4)) + 8) % 8, dd = [0, 7, 6, 5, 4, 3, 2, 1][oct];
+          // the view changes only once the way she moves is clearly past the line, holds each view a moment, turns one view at a time
+          const raw = Math.atan2(-vel.y, vel.x) / (Math.PI / 4);
+          if (octNow === null) { octNow = (Math.round(raw) + 8) % 8; octT = t; }
+          else { let df = (raw - octNow) % 8; if (df > 4) df -= 8; else if (df < -4) df += 8;
+            if (Math.abs(df) >= 2.5 && t - octT > .1) { octNow = (Math.round(raw) + 8) % 8; octT = t; }
+            else if (Math.abs(df) > .75 && t - octT > .2) { octNow = (octNow + (df > 0 ? 1 : -1) + 8) % 8; octT = t; } }
+          const oct = octNow, dd = [0, 7, 6, 5, 4, 3, 2, 1][oct];
           if (dd !== 0 && dd !== 4 && groups.dirs) dir = dd;
           if (dir < 0 && Math.abs(flipS) < .6 && groups.dirs) dir = 2;
           const nm = dir > 0 ? `d${dir}${gait}` : gait, cnt = groups[groupOf(nm)].anims[nm];
