@@ -239,6 +239,16 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 .pr-code input{flex:1;min-width:140px;max-width:220px;min-height:40px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #d8d8d4;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink);text-transform:uppercase}
 .pr-code input::placeholder{text-transform:none;color:#9a9a9a}
 .pr-code input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+/* choose your pet */
+.pets{background:var(--cream)}
+.petgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.petgrid li{background:#fff;border-radius:22px;display:grid;justify-items:center;padding:8px 8px 14px;gap:2px}
+.petgrid img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.petgrid b{font:700 17px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+.petgrid small{font-size:13px;color:var(--soft)}
+.petnote{margin-top:22px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.petgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.petgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.petgrid li{border-radius:16px}.petgrid b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -253,7 +263,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
 <nav id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/icon.png" alt=""><span class="nm">Fancy Cursor</span></a>
-    <div class="links"><a href="#play">Play</a><a href="/playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
+    <div class="links"><a href="#pets">Pets</a><a href="#play">Play</a><a href="/playground">Playground</a><a href="#dress" data-dress>Dress up</a><a href="#moves">Moves</a><a href="#install">Install</a><a href="#privacy">Privacy</a></div>
     <a class="xbtn" href="https://x.com/KevalGadhiya13" target="_blank" rel="noopener" aria-label="Kev on X"><svg><use href="#i-x"/></svg></a>
     <button class="pill" type="button" id="catoff" aria-pressed="true" title="Show or hide Mini" style="min-height:40px">Mini on</button>
     <a class="btn sm" href="#download" id="navdl">Download free</a>
@@ -266,7 +276,7 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
       <span class="free"><i>✓</i>Free for everyone</span>
       <h1>A little black cat that walks with your mouse.</h1>
       <p class="lead">Meet Mini. She lives on your screen. She follows your pointer, chases a ball, naps when you stop and nods along to your music. On Mac and Windows.</p>
-      <p class="more">Mini is the first <span class="nm">Fancy Cursor</span> character. More are coming.</p>
+      <p class="more">Mini has 9 friends now: <a href="#pets">pick any of 10 pets</a>.</p>
       <div class="price" id="price" hidden>
         <div class="pr-top"><b id="pr-amt"></b><span>once<br>yours to keep</span></div>
         
@@ -290,6 +300,28 @@ nav .xbtn{margin-left:8px}nav .xbtn+#catoff{margin-left:4px}
     </div>
   </div>
 </header>
+
+<section class="band pets" id="pets" aria-labelledby="pe-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="pe-h">Choose your pet</h2>
+      <p class="lead">Mini has 9 friends. Pick any of them from the app's menu and switch whenever you like. Every pet does all of Mini's moves.</p>
+    </div>
+    <ul class="petgrid">
+      <li><img src="media/pets/mini.webp" alt="Mini walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Mini</b><small>the black cat</small></li>
+      <li><img src="media/pets/dog.webp" alt="Dog walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Dog</b><small>says woof!</small></li>
+      <li><img src="media/pets/cat.webp" alt="Cat walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Cat</b><small>an orange tabby</small></li>
+      <li><img src="media/pets/koala.webp" alt="Koala walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Koala</b><small>sleepy and soft</small></li>
+      <li><img src="media/pets/panda.webp" alt="Panda walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Panda</b><small>loves a snack</small></li>
+      <li><img src="media/pets/penguin.webp" alt="Penguin walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Penguin</b><small>says noot!</small></li>
+      <li><img src="media/pets/turtle.webp" alt="Turtle walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Turtle</b><small>slow and happy</small></li>
+      <li><img src="media/pets/kangaroo.webp" alt="Kangaroo walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Kangaroo</b><small>says boing!</small></li>
+      <li><img src="media/pets/baby-dragon.webp" alt="Baby dragon walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Baby dragon</b><small>says rawr!</small></li>
+      <li><img src="media/pets/baby-elephant.webp" alt="Baby elephant walking, then sitting down" width="360" height="270" loading="lazy" decoding="async"><b>Baby elephant</b><small>says toot!</small></li>
+    </ul>
+    <p class="petnote">All 10 pets come with the app, for Mac and Windows. One price, no extras.</p>
+  </div>
+</section>
 
 <section class="band play" id="play" aria-labelledby="pl-h">
   <div class="wrap">
