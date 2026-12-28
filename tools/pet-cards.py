@@ -35,6 +35,14 @@ for pid in ids:
                 sh = Image.open('media/play/' + d['sheets'][i // d['per']]).convert('RGBA'); k = i % d['per']
                 r.append(sh.crop(((k % d['cols']) * fw, (k // d['cols']) * fh, (k % d['cols'] + 1) * fw, (k // d['cols'] + 1) * fh)))
             return r
+        def noshadow(im):   # the playground's grey floor shadow off, so Mini matches the other pets
+            px = im.load(); bb = im.getbbox(); top = bb[3] - (bb[3] - bb[1]) * 0.12
+            for y in range(int(top), bb[3]):
+                for x in range(bb[0], bb[2]):
+                    r, g, b_, a = px[x, y]
+                    if a < 48 and r < 40 and g < 40 and b_ < 40: px[x, y] = (0, 0, 0, 0)   # the shadow is black at low alpha
+            return im
+        _get = get; get = lambda m: [noshadow(i) for i in _get(m)]
         walk, sit, meow, stand = get('walk'), get('sit'), get('meow'), get('idle')
         save(pid, stand[:6] + walk * 2 + sit[:30] + meow + sit[30:40])
         continue
