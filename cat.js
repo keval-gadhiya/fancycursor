@@ -141,7 +141,7 @@ function makeCat(stage) {
     : 'position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s';
   if (!stage) cv.id = 'mini';
   const C = { cv, mouse: null, shown: false };
-  let pos = { x: -200, y: -200 }, vel = { x: 0, y: 0 }, phase = 0, facingLeft = false, side = 1, flipS = 1, wasWalking = false, octNow = null, octT = 0;
+  let pos = { x: -200, y: -200 }, vel = { x: 0, y: 0 }, phase = 0, facingLeft = false, side = 1, flipS = 1, wasWalking = false, slowSince = null, octNow = null, octT = 0, shown = null, shownT = 0, cand = null, candT = 0;
   let lastMove = now(), act = null, actStart = 0, actEnd = 0, asleep = false, nextSnore = 0;
   let down = false, downAt = 0, downPt = null, lastShake = -9, lastSelf = -99, playedRest = false, pendingToy = null;
   let sounds = new Set(), dirty = true, lastSig = '', pKey = '', pPt = null, sleepUntil = 0;
@@ -284,9 +284,12 @@ function makeCat(stage) {
     const kk = Math.min(1, dt * 12);
     vel.x += (ax - vel.x) * kk; vel.y += (ay - vel.y) * kk; pos.x += vel.x * dt; pos.y += vel.y * dt;
     if (stage && act !== 'hold') { pos.y = floorY(); vel.y = 0; }
-    const speed = Math.hypot(vel.x, vel.y), walking = speed > (wasWalking ? 15 : 25), runNow = speed > 600;   // a small hold: no blink between walk and still
+    const speed = Math.hypot(vel.x, vel.y), runNow = speed > 600;
+    // a small hold so a slow stop, start or turn-around never blinks between walk and still (feet follow the real speed, so no sliding)
+    if (speed > (wasWalking ? 15 : 25)) slowSince = null; else if (slowSince === null) slowSince = t;
+    const walking = speed > 25 || (wasWalking && (slowSince === null || t - slowSince < .25 || speed > 8));
     wasWalking = walking;
-    if (!walking || act) octNow = null;
+    if (!walking || act) { octNow = null; shown = null; }
     phase += speed * dt * Math.PI / ((runNow ? 28 : 16) * u);
     if (facingLeft ? vel.x > 40 : vel.x < -40) facingLeft = !facingLeft; else if (!walking && mouse) facingLeft = side > 0;   // turns only on a clear move the other way
 
@@ -300,7 +303,7 @@ function makeCat(stage) {
     if (stage && S.reduced) { act = null; asleep = false; }
 
     const at = t - actStart, A = (name, sec) => { const st = (groups[groupOf(name)].step[name]) || 1; return name + Math.min(groups[groupOf(name)].anims[name] - 1, Math.floor(Math.min(at, sec - .001) * 30 / st)); };
-    let key, dir = -1;
+    let key, dir = -1, walkLeft = null;
     switch (act) {
       case 'hold': key = (groupOf('holdBall') ? 'holdBall' : 'hold') + (Math.floor(t * 30) % 36); break;
       case 'roll': key = 'roll' + Math.min(19, Math.floor(at % .64 * 30)); break;
@@ -316,7 +319,7 @@ function makeCat(stage) {
         else if (walking) {
           const cyc = (phase / (2 * Math.PI)) % 1, gait = runNow ? 'run' : 'walk';
           // the view changes only once the way she moves is clearly past the line, holds each view a moment, turns one view at a time
-          const raw = Math.atan2(-vel.y, vel.x) / (Math.PI / 4);
+          const raw = (speed > 50 ? Math.atan2(-vel.y, vel.x) : Math.atan2(-dy, dx)) / (Math.PI / 4);   // at a crawl, the way to the pointer
           if (octNow === null) { octNow = (Math.round(raw) + 8) % 8; octT = t; }
           else { let df = (raw - octNow) % 8; if (df > 4) df -= 8; else if (df < -4) df += 8;
             if (Math.abs(df) >= 2.5 && t - octT > .1) { octNow = (Math.round(raw) + 8) % 8; octT = t; }
@@ -324,6 +327,16 @@ function makeCat(stage) {
           const oct = octNow, dd = [0, 7, 6, 5, 4, 3, 2, 1][oct];
           if (dd !== 0 && dd !== 4 && groups.dirs) dir = dd;
           if (dir < 0 && Math.abs(flipS) < .6 && groups.dirs) dir = 2;
+          // what shows changes only once the new view is wanted for a moment and the old one has shown for 0.12 s: nothing flashes;
+          // turning round always passes through facing you, never a mirror jump
+          let lf = flipS < 0;
+          if (shown && lf !== shown.left && shown.dir !== 2 && groups.dirs) dir = 2;
+          if (!shown) { shown = { dir, left: lf }; shownT = t; }
+          else if (dir !== shown.dir || lf !== shown.left) {
+            if (!cand || cand.dir !== dir || cand.left !== lf) { cand = { dir, left: lf }; candT = t; }
+            if (t - shownT >= .12 && t - candT >= .04) { shown = { dir, left: lf }; shownT = t; }
+          }
+          dir = shown.dir; walkLeft = shown.left;
           const nm = dir > 0 ? `d${dir}${gait}` : gait, cnt = groups[groupOf(nm)].anims[nm];
           key = nm + (Math.floor(cyc * cnt) % cnt);
         }
@@ -335,7 +348,7 @@ function makeCat(stage) {
     flipS += ((facingLeft ? -1 : 1) - flipS) * Math.min(1, dt * 16);
     const name = key.replace(/\d+$/, ''), g = groupOf(name);
     key = name + (+key.slice(name.length)) * (groups[g].step[name] || 1);   // packed frames keep the app's own numbers
-    const mirror = flipS < 0 && groups[g].mirror[name];
+    const mirror = (walkLeft ?? flipS < 0) && groups[g].mirror[name];
 
     /* size the canvas for this size and screen */
     const dpr = Math.min(2, devicePixelRatio || 1), css = s / (1.5 * man.scale), k = css * dpr;
