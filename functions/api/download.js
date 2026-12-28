@@ -8,7 +8,9 @@ export async function onRequestGet({ request, env }) {
   if (!NAMES[os]) return new Response('Unknown download', { status: 400 });
   if (!(await orderOk(env, id))) return new Response('This order is not complete.', { status: 403 });
   const gh = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'fancycursor-site', 'X-GitHub-Api-Version': '2022-11-28' };
-  const rel = await fetch(`https://api.github.com/repos/${env.FILES_REPO}/releases/tags/${env.FILES_TAG || 'v1.0.0'}`, { headers: gh });
+  // the newest release unless FILES_TAG names one, so every buyer's old link gives the newest version
+  const tag = env.FILES_TAG && env.FILES_TAG !== 'latest' ? `tags/${env.FILES_TAG}` : 'latest';
+  const rel = await fetch(`https://api.github.com/repos/${env.FILES_REPO}/releases/${tag}`, { headers: gh });
   if (!rel.ok) return new Response('Download not found', { status: 502 });
   const asset = (await rel.json()).assets.find(a => NAMES[os].test(a.name));
   if (!asset) return new Response('Download not found', { status: 404 });

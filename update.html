@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update · Fancy Cursor</title><meta name="robots" content="noindex"><link rel="icon" href="media/favicon.png">
+<style>
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fcfcfc;color:#111;display:grid;place-items:center;min-height:100vh}
+main{max-width:520px;padding:32px 20px;text-align:center}
+h1{font-size:40px;letter-spacing:-.03em;margin:12px 0 8px}p{color:#555;line-height:1.5}
+.btns{display:grid;gap:12px;margin:28px auto 0;max-width:320px}
+a.b{display:block;padding:14px 18px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600}
+a.b.l{background:#fff;color:#111;border:1px solid #ddd}
+img{width:220px}
+</style></head><body><main>
+<img src="media/hero.webp" alt="Mini the cat">
+<div id="find"><h1>Get the new version</h1><p>Updates are free for everyone who bought Fancy Cursor. Open the link from your thank-you page, or the one in your order email, and download again.</p>
+<p>Can't find it? Write to <a href="mailto:kevalgadhiya2011@gmail.com?subject=Fancy%20Cursor%20download%20link">kevalgadhiya2011@gmail.com</a> from the email you bought with, and we'll send your link.</p></div>
+</main><script>
+// in the browser that bought it, go straight to the buyer's own download page
+let id = ''; try { id = localStorage.getItem('fc_order') || '' } catch (e) {}
+if (/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) location.replace('/thanks?session_id=' + encodeURIComponent(id));
+</script><footer style="position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:14px"><a href="/impressum" style="color:#555">Impressum</a></footer></body></html>

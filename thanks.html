@@ -21,6 +21,7 @@ const id = new URLSearchParams(location.search).get('session_id') || '';
 const show = k => ['wait','ok','no'].forEach(x => document.getElementById(x).hidden = x !== k);
 fetch('/api/order?session_id=' + encodeURIComponent(id)).then(r => r.json()).then(d => {
   if (!d.ok) return show('no');
+  try { localStorage.setItem('fc_order', id) } catch (e) {}   // lets /update find this page again in this browser (stays on this device)
   for (const os of ['mac','win']) document.getElementById(os).href = `/api/download?os=${os}&session_id=${encodeURIComponent(id)}`;
   show('ok');
 }).catch(() => show('no'));
