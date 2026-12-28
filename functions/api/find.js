@@ -5,12 +5,12 @@
 const TRIES = 6, WINDOW = 600;
 export async function onRequestPost({ request, env }) {
   const no = (status = 200) => Response.json({ ok: false }, { status, headers: { 'Cache-Control': 'no-store' } });
-  if (!env.STRIPE_KEY || !env.PAYMENT_LINK) return no();
   // a few tries per visitor (best effort, per Cloudflare location)
   const ip = request.headers.get('CF-Connecting-IP') || 'x', key = new Request('https://rate.fancycursor/find/' + encodeURIComponent(ip));
   const cache = caches.default, hit = await cache.match(key), n = hit ? +(await hit.text()) : 0;
   if (n >= TRIES) return no(429);
   await cache.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': `max-age=${WINDOW}` } }));
+  if (!env.STRIPE_KEY || !env.PAYMENT_LINK) return no();
   let email = '';
   try { email = String((await request.json()).email || '').trim(); } catch (e) {}
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return no();
