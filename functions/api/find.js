@@ -16,10 +16,11 @@ export async function onRequestPost({ request, env }) {
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return no();
   const gh = { Authorization: `Bearer ${env.STRIPE_KEY}` };
   for (const e of [...new Set([email, email.toLowerCase()])]) {
-    const q = new URLSearchParams({ 'customer_details[email]': e, payment_link: env.PAYMENT_LINK, status: 'complete', limit: '10' });
+    // Stripe takes either the email or the payment link as a filter, not both: ask by email, check the link here
+    const q = new URLSearchParams({ 'customer_details[email]': e, status: 'complete', limit: '100' });
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions?' + q, { headers: gh });
     if (!r.ok) { console.log('find: stripe status', r.status, ((await r.json().catch(() => ({}))).error || {}).message); continue; }   // shows in the Cloudflare log, no details
-    const s = ((await r.json()).data || []).find(x => x.payment_status === 'paid' || x.payment_status === 'no_payment_required');
+    const s = ((await r.json()).data || []).find(x => x.payment_link === env.PAYMENT_LINK && (x.payment_status === 'paid' || x.payment_status === 'no_payment_required'));
     if (s) return Response.json({ ok: true, id: s.id }, { headers: { 'Cache-Control': 'no-store' } });
   }
   return no();
